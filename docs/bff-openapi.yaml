@@ -1,0 +1,667 @@
+openapi: 3.1.0
+info:
+  title: Commerce BFF
+  version: 1.0.0
+  description: |
+    Contract between the prepared backoffice frontend and the service you build (the BFF).
+    The backoffice calls these endpoints and nothing else. capi calls `POST /webhooks/payment`.
+
+    Conventions that hold for every endpoint:
+
+    - Money is always an integer amount in minor units (`amountMinor`, or a field ending in
+      `Minor`) next to an ISO 4217 `currency`. Never a float. Every currency in this domain has
+      two decimal places, so `1999` with `EUR` is EUR 19.99.
+    - USD conversion uses `GET /api/exchange-rates` on capi (`rates[X]` is how many units of X
+      buy one USD). Convert each per-currency total once, not row by row, and round half away
+      from zero to a whole USD minor unit.
+    - Ids are UUID strings. Timestamps are RFC 3339 in UTC.
+    - Every non-2xx response has the `Error` body.
+servers:
+  - url: http://bff:8080
+    description: Inside the docker network
+  - url: http://localhost:8080
+    description: From the host
+tags:
+  - name: Orders
+  - name: Dashboard
+  - name: Webhooks
+  - name: Health
+paths:
+  /orders:
+    get:
+      tags: [Orders]
+      operationId: listOrders
+      summary: Paginated order list for the backoffice table
+      description: Sorted by `createdAt` descending.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/OrderStatus'
+        - name: search
+          in: query
+          required: false
+          description: Case-insensitive substring match on order id, customer name and customer email.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: page
+          in: query
+          required: false
+          description: 1-based page number.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: One page of orders
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '502':
+          $ref: '#/components/responses/UpstreamError'
+  /orders/{id}:
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      summary: Order detail with customer, payments, refunds and timeline
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Order detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/UpstreamError'
+  /orders/{id}/refund:
+    post:
+      tags: [Orders]
+      operationId: refundOrder
+      summary: Refund part or all of what was paid on an order
+      description: |
+        The refund currency is the order currency; the backoffice does not send one.
+
+        The backoffice generates `X-Request-Id` once per user action and sends the same value on
+        every retry of that action. A repeated `X-Request-Id` for the same order must not create a
+        second refund: respond with the refund created by the first request.
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: X-Request-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundRequest'
+      responses:
+        '201':
+          description: Refund accepted by capi (also returned on a repeated `X-Request-Id`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: '`amountMinor` exceeds what is still refundable (`code`: `REFUND_EXCEEDS_PAID`)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'The order cannot be refunded in its current state (`code`: `REFUND_NOT_ALLOWED`)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          $ref: '#/components/responses/UpstreamError'
+  /dashboard:
+    get:
+      tags: [Dashboard]
+      operationId: getDashboard
+      summary: Aggregated stats for the backoffice home page
+      responses:
+        '200':
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardStats'
+        '502':
+          $ref: '#/components/responses/UpstreamError'
+  /webhooks/payment:
+    post:
+      tags: [Webhooks]
+      operationId: receivePaymentEvent
+      summary: Receives payment and refund events from capi
+      description: |
+        `X-Capi-Signature` is `sha256=` followed by the lowercase hex HMAC-SHA256 of the raw
+        request body, keyed with `CAPI_WEBHOOK_SECRET`. Verify it before parsing the body.
+
+        capi may deliver the same event more than once. Events are identified by `id`; a repeated
+        `id` must not change state again and is answered with `204`.
+      parameters:
+        - name: X-Capi-Signature
+          in: header
+          required: true
+          schema:
+            type: string
+            pattern: '^sha256=[0-9a-f]{64}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentEvent'
+      responses:
+        '204':
+          description: Event processed, or already processed earlier
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: 'Missing or invalid signature (`code`: `INVALID_SIGNATURE`)'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: Liveness check
+      responses:
+        '200':
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  parameters:
+    OrderId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    BadRequest:
+      description: 'Invalid input (`code`: `VALIDATION_FAILED`)'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: 'Order does not exist (`code`: `NOT_FOUND`)'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    UpstreamError:
+      description: 'capi failed or timed out (`code`: `UPSTREAM_ERROR`)'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Currency:
+      type: string
+      description: ISO 4217 code
+      pattern: '^[A-Z]{3}$'
+      examples: [USD, EUR, CZK, GBP]
+    CountryCode:
+      type: string
+      description: ISO 3166-1 alpha-2 code
+      pattern: '^[A-Z]{2}$'
+      examples: [CZ, DE, GB, US]
+    AmountMinor:
+      type: integer
+      format: int64
+      description: Amount in minor units of the accompanying currency
+      minimum: 0
+    OrderStatus:
+      type: string
+      enum: [pending, paid, partially_refunded, refunded, failed]
+    PaymentStatus:
+      type: string
+      enum: [pending, succeeded, failed]
+    RefundStatus:
+      type: string
+      description: capi settles refunds synchronously, so every refund it reports is `succeeded`
+      enum: [succeeded]
+    RiskFlag:
+      type: string
+      description: |
+        - `REPEATED_FAILURES`: the order has 3 or more failed payment attempts.
+        - `HIGH_REFUND_RATIO`: refunded total is more than 50% of the paid total.
+        - `COUNTRY_CURRENCY_MISMATCH`: the order currency is not the currency of the customer's
+          country (CZ: CZK, GB: GBP, US: USD, eurozone countries: EUR).
+      enum: [REPEATED_FAILURES, HIGH_REFUND_RATIO, COUNTRY_CURRENCY_MISMATCH]
+    TimelineEntryType:
+      type: string
+      enum: [order.created, payment.succeeded, payment.failed, refund.succeeded]
+    CustomerSummary:
+      type: object
+      additionalProperties: false
+      required: [id, name, country]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        country:
+          $ref: '#/components/schemas/CountryCode'
+    Customer:
+      type: object
+      additionalProperties: false
+      required: [id, name, email, country]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        country:
+          $ref: '#/components/schemas/CountryCode'
+    OrderRow:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - status
+        - product
+        - customer
+        - amountMinor
+        - paidTotalMinor
+        - refundedTotalMinor
+        - currency
+        - riskFlags
+        - createdAt
+        - lastPaymentAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        product:
+          type: string
+          description: Product name as capi reports it, for example `FTMO Challenge 100k`
+        customer:
+          $ref: '#/components/schemas/CustomerSummary'
+        amountMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        paidTotalMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        refundedTotalMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        riskFlags:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/RiskFlag'
+        createdAt:
+          type: string
+          format: date-time
+        lastPaymentAt:
+          description: Time of the most recent payment attempt, any status; null when there is none
+          type: [string, 'null']
+          format: date-time
+    OrderPage:
+      type: object
+      additionalProperties: false
+      required: [items, total, page, limit]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderRow'
+        total:
+          type: integer
+          minimum: 0
+          description: Number of orders matching the filters across all pages
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 50
+    Payment:
+      type: object
+      additionalProperties: false
+      required: [id, status, amountMinor, currency, psp, failureReason, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        amountMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        psp:
+          type: string
+          description: Payment service provider name
+        failureReason:
+          type: [string, 'null']
+        createdAt:
+          type: string
+          format: date-time
+    Refund:
+      type: object
+      additionalProperties: false
+      required: [id, orderId, status, amountMinor, currency, reason, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        orderId:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/RefundStatus'
+        amountMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        reason:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    TimelineEntry:
+      type: object
+      additionalProperties: false
+      required: [at, type, description, amountMinor, currency]
+      properties:
+        at:
+          type: string
+          format: date-time
+        type:
+          $ref: '#/components/schemas/TimelineEntryType'
+        description:
+          type: string
+          description: Human readable line shown in the backoffice
+        amountMinor:
+          description: Null for entries without an amount, such as `order.created`
+          oneOf:
+            - $ref: '#/components/schemas/AmountMinor'
+            - type: 'null'
+        currency:
+          oneOf:
+            - $ref: '#/components/schemas/Currency'
+            - type: 'null'
+    OrderDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - status
+        - product
+        - customer
+        - amountMinor
+        - paidTotalMinor
+        - refundedTotalMinor
+        - refundableMinor
+        - currency
+        - riskFlags
+        - createdAt
+        - payments
+        - refunds
+        - timeline
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        product:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Customer'
+        amountMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        paidTotalMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        refundedTotalMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        refundableMinor:
+          description: '`paidTotalMinor` minus `refundedTotalMinor`, the upper bound for a new refund'
+          $ref: '#/components/schemas/AmountMinor'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        riskFlags:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/RiskFlag'
+        createdAt:
+          type: string
+          format: date-time
+        payments:
+          description: Every payment attempt, oldest first
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+        refunds:
+          description: Oldest first
+          type: array
+          items:
+            $ref: '#/components/schemas/Refund'
+        timeline:
+          description: Order creation, payment attempts and refunds merged into one list, oldest first
+          type: array
+          items:
+            $ref: '#/components/schemas/TimelineEntry'
+    RefundRequest:
+      type: object
+      additionalProperties: false
+      required: [amountMinor, reason]
+      properties:
+        amountMinor:
+          type: integer
+          format: int64
+          minimum: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+    CurrencyTotal:
+      type: object
+      additionalProperties: false
+      required: [currency, paidMinor, refundedMinor, paidUsdMinor, refundedUsdMinor]
+      properties:
+        currency:
+          $ref: '#/components/schemas/Currency'
+        paidMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        refundedMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        paidUsdMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        refundedUsdMinor:
+          $ref: '#/components/schemas/AmountMinor'
+    StatusCount:
+      type: object
+      additionalProperties: false
+      required: [status, count]
+      properties:
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        count:
+          type: integer
+          minimum: 0
+    TopCustomer:
+      type: object
+      additionalProperties: false
+      required: [customer, orderCount, paidUsdMinor]
+      properties:
+        customer:
+          $ref: '#/components/schemas/CustomerSummary'
+        orderCount:
+          type: integer
+          minimum: 1
+        paidUsdMinor:
+          description: Paid minus refunded across all the customer's orders, in USD
+          $ref: '#/components/schemas/AmountMinor'
+    FailedPaymentRate:
+      type: object
+      additionalProperties: false
+      required: [windowDays, failed, total, rate]
+      properties:
+        windowDays:
+          type: integer
+          const: 7
+        failed:
+          type: integer
+          minimum: 0
+          description: Failed payment attempts created in the window
+        total:
+          type: integer
+          minimum: 0
+          description: All payment attempts created in the window
+        rate:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: '`failed / total`, 0 when `total` is 0. Not money, so a float is fine here.'
+    DashboardStats:
+      type: object
+      additionalProperties: false
+      required:
+        - totalsByCurrency
+        - paidUsdMinor
+        - refundedUsdMinor
+        - ordersByStatus
+        - topCustomers
+        - failedPaymentRate
+        - generatedAt
+      properties:
+        totalsByCurrency:
+          description: One entry per currency that has at least one order
+          type: array
+          items:
+            $ref: '#/components/schemas/CurrencyTotal'
+        paidUsdMinor:
+          description: Sum of `totalsByCurrency[].paidUsdMinor`
+          $ref: '#/components/schemas/AmountMinor'
+        refundedUsdMinor:
+          description: Sum of `totalsByCurrency[].refundedUsdMinor`
+          $ref: '#/components/schemas/AmountMinor'
+        ordersByStatus:
+          description: One entry per `OrderStatus` value, zero counts included
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusCount'
+        topCustomers:
+          description: Highest `paidUsdMinor` first
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/TopCustomer'
+        failedPaymentRate:
+          $ref: '#/components/schemas/FailedPaymentRate'
+        generatedAt:
+          type: string
+          format: date-time
+    PaymentEventType:
+      type: string
+      enum: [payment.succeeded, payment.failed, refund.succeeded]
+    PaymentEventData:
+      type: object
+      additionalProperties: false
+      required: [orderId, paymentId, refundId, amountMinor, currency, failureReason]
+      properties:
+        orderId:
+          type: string
+          format: uuid
+        paymentId:
+          description: Set for `payment.*` events, null for `refund.succeeded`
+          type: [string, 'null']
+          format: uuid
+        refundId:
+          description: Set for `refund.succeeded`, null otherwise
+          type: [string, 'null']
+          format: uuid
+        amountMinor:
+          $ref: '#/components/schemas/AmountMinor'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        failureReason:
+          description: Set for `payment.failed`, null otherwise
+          type: [string, 'null']
+    PaymentEvent:
+      type: object
+      additionalProperties: false
+      required: [id, type, occurredAt, data]
+      properties:
+        id:
+          description: Event id, stable across redeliveries of the same event
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/PaymentEventType'
+        occurredAt:
+          type: string
+          format: date-time
+        data:
+          $ref: '#/components/schemas/PaymentEventData'
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: Stable machine readable code, for example `REFUND_EXCEEDS_PAID`
+            message:
+              type: string

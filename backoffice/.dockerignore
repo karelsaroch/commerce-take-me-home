@@ -1,0 +1,8 @@
+node_modules
+.next
+.yarn/cache
+.yarn/install-state.gz
+Dockerfile
+compose.yaml
+*.tsbuildinfo
+.env*.local

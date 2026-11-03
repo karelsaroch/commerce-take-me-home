@@ -1,0 +1,28 @@
+name: takehome
+
+include:
+  - capi/compose.yaml
+  - backoffice/compose.yaml
+
+services:
+  redis:
+    image: redis:6.0
+    networks: [takehome]
+    ports:
+      - "6379:6379"
+
+  # Add your service here. Example:
+  #
+  # bff:
+  #   build: ./bff
+  #   env_file: .env
+  #   ports:
+  #     - "8080:8080"
+  #   networks: [takehome]
+  #   depends_on:
+  #     capi:
+  #       condition: service_started
+
+networks:
+  takehome:
+    name: takehome

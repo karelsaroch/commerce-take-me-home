@@ -1,0 +1,6 @@
+.next
+node_modules
+.yarn
+yarn.lock
+scripts/mock-bff.mjs
+src/api

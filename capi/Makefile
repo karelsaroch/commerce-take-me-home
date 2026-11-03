@@ -1,4 +1,4 @@
-COMPOSE ?= docker compose -f ../docker-compose.yaml
+COMPOSE ?= docker compose --project-directory ..
 EXEC ?= $(COMPOSE) exec -T capi
 CONSOLE = $(EXEC) su-exec www-data php bin/console
 
