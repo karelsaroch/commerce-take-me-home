@@ -13,8 +13,14 @@ HEALTH_RETRIES := 90
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-env: ## Create .env from .env.dist if it does not exist
-	@if [ ! -f .env ]; then cp .env.dist .env; printf '\033[92mCreated .env from .env.dist\033[0m\n'; fi
+env: ## Create .env from .env.dist with freshly generated API keys, if it does not exist
+	@if [ ! -f .env ]; then \
+		sed -e "s/^CAPI_API_KEY=.*/CAPI_API_KEY=capi_$$(openssl rand -hex 16)/" \
+		    -e "s/^IMS_API_KEY=.*/IMS_API_KEY=ims_$$(openssl rand -hex 16)/" \
+		    -e "s/^PRICE_SERVICE_API_KEY=.*/PRICE_SERVICE_API_KEY=price_$$(openssl rand -hex 16)/" \
+		    .env.dist > .env; \
+		printf '\033[92mCreated .env from .env.dist with generated API keys\033[0m\n'; \
+	fi
 
 up: env ## Build and start everything, wait for capi and ims, print the URLs
 	$(COMPOSE) up --build -d

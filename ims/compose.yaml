@@ -4,7 +4,7 @@ services:
       context: .
     image: takehome-ims:local
     environment:
-      IMS_API_KEY: ${IMS_API_KEY:?IMS_API_KEY is not set, copy .env.dist to .env}
+      IMS_API_KEY: ${IMS_API_KEY:?IMS_API_KEY is not set, run make env}
     ports:
       - '48100:8100'
     networks:

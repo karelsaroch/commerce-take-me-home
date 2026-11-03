@@ -22,7 +22,9 @@ The first run builds the images and seeds the database. When it finishes, these 
 Submitting an order from the checkout and the quotes list show errors until your `price-service`
 answers on port 8080, and the backoffice expects it on http://localhost:48080 from the host. `make logs`
 follows the logs, `make reset` starts again from an empty database, `make help` lists the rest. The
-values in `.env.dist` are local development credentials; `make env` copies them to `.env`.
+API keys for `capi`, `ims` and your service are generated on your machine by `make env` into `.env`
+(gitignored); `.env.dist` only lists the variable names. Compose passes them to the containers as
+environment variables, see `capi/compose.yaml` for the pattern.
 
 A Redis instance is available in the Compose setup if you want a cache. You are free to use it,
 replace it, or ignore it.

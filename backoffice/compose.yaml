@@ -8,9 +8,9 @@ services:
       - '43000:3000'
     environment:
       PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}
-      PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY must be set, copy .env.dist to .env}
+      PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY must be set, run make env}
       CAPI_BASE_URL: ${CAPI_BASE_URL:-http://capi:8000}
-      CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY must be set, copy .env.dist to .env}
+      CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY must be set, run make env}
       WATCHPACK_POLLING: 'true'
     volumes:
       - .:/app

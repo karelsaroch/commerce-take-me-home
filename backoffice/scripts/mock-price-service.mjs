@@ -4,7 +4,8 @@
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 
-const API_KEY = process.env.PRICE_SERVICE_API_KEY ?? 'takehome-price-key';
+const API_KEY = process.env.PRICE_SERVICE_API_KEY;
+if (!API_KEY) throw new Error('PRICE_SERVICE_API_KEY is required');
 const CURRENCIES = ['USD', 'EUR', 'CZK', 'GBP'];
 const VIP = new Set(['cus_002', 'cus_005']);
 const REPLAY_MS = 24 * 3_600_000;
