@@ -20,8 +20,16 @@ The first run builds the images and seeds the database. When it finishes, these 
 - backoffice: http://localhost:43000
 
 Submitting an order from the checkout and the quotes list show errors until your `price-service`
-answers on port 8080. Run `make help` for the other targets, and `make reset` to start again from
-an empty database.
+answers on port 8080, and the backoffice expects it on http://localhost:48080 from the host. `make logs`
+follows the logs, `make reset` starts again from an empty database, `make help` lists the rest. The
+values in `.env.dist` are local development credentials; `make env` copies them to `.env`.
+
+A Redis instance is available in the Compose setup if you want a cache. You are free to use it,
+replace it, or ignore it.
+
+If you are unsure which base image to start from, these are examples of images that would work:
+`php:8.1-fpm-alpine`, `php:8.1-cli-alpine`, `composer:2.5` and `nginx:1.21`. Any image that runs
+your service is fine.
 
 Host ports are deliberately uncommon (48000, 48100, 43000) to avoid clashing with anything else you run; change them in the compose files if you need to.
 
