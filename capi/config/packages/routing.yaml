@@ -1,6 +1,6 @@
 framework:
     router:
-        default_uri: 'http://localhost:8000'
+        default_uri: 'http://localhost:48000'
 
 when@prod:
     framework:

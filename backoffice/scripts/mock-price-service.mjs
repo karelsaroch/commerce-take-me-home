@@ -1,4 +1,4 @@
-// Dev aid only: fixture price service on :8080 so the backoffice renders before the real one exists.
+// Dev aid only: fixture price service on :8080 (host port 48080 when run via compose) so the backoffice renders before the real one exists.
 // Every quote has the same lines whatever the product: this is not a pricing reference.
 // The coupon code `UNKNOWN` comes back rejected, any other code is applied.
 import { randomUUID } from 'node:crypto';

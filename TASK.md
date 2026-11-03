@@ -85,9 +85,11 @@ Run `make up` to build and start everything. `make logs` follows the logs, `make
 again from an empty database, and `make help` lists the rest. The values in `.env.dist` are local
 development credentials, and `make env` copies them to `.env`.
 
-Once it is up, `capi` answers on http://localhost:8000 (API docs at
-http://localhost:8000/api/doc), `ims` on http://localhost:8100, the backoffice on
-http://localhost:3000, and your service is expected on http://localhost:8080.
+Host ports are deliberately uncommon (48000, 48100, 43000) to avoid clashing with anything else you run; change them in the compose files if you need to.
+
+Once it is up, `capi` answers on http://localhost:48000 (API docs at
+http://localhost:48000/api/doc), `ims` on http://localhost:48100, the backoffice on
+http://localhost:43000, and your service is expected on http://localhost:48080.
 
 To see the whole flow, open the checkout in the backoffice, pick a customer, a product, a currency
 and optionally a coupon, and submit the order. `capi` calls your service for the quote and stores

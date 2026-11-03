@@ -2,8 +2,8 @@
 
 SHELL := /bin/bash
 COMPOSE := docker compose
-CAPI_HEALTH_URL := http://localhost:8000/api/health
-IMS_HEALTH_URL := http://localhost:8100/health
+CAPI_HEALTH_URL := http://localhost:48000/api/health
+IMS_HEALTH_URL := http://localhost:48100/health
 HEALTH_RETRIES := 90
 
 .DEFAULT_GOAL := help
@@ -27,10 +27,10 @@ up: env ## Build and start everything, wait for capi and ims, print the URLs
 			printf '.'; sleep 2; \
 		done; \
 	done
-	@printf '\n  \033[36mcapi API docs\033[0m          http://localhost:8000/api/doc\n'
-	@printf '  \033[36mims\033[0m                    http://localhost:8100\n'
-	@printf '  \033[36mbackoffice\033[0m             http://localhost:3000\n'
-	@printf '  \033[36mprice-service (yours)\033[0m  http://localhost:8080\n\n'
+	@printf '\n  \033[36mcapi API docs\033[0m          http://localhost:48000/api/doc\n'
+	@printf '  \033[36mims\033[0m                    http://localhost:48100\n'
+	@printf '  \033[36mbackoffice\033[0m             http://localhost:43000\n'
+	@printf '  \033[36mprice-service (yours)\033[0m  http://localhost:48080\n\n'
 
 down: ## Stop and remove the containers
 	$(COMPOSE) down

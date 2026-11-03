@@ -9,8 +9,6 @@ services:
   redis:
     image: redis:6.0
     networks: [takehome]
-    ports:
-      - "6379:6379"
 
   # Add your service here. Example:
   #
@@ -23,7 +21,7 @@ services:
   #     IMS_BASE_URL: ${IMS_BASE_URL}
   #     IMS_API_KEY: ${IMS_API_KEY}
   #   ports:
-  #     - "8080:8080"
+  #     - "48080:8080"
   #   networks: [takehome]
   #   depends_on:
   #     capi:

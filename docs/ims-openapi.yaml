@@ -10,7 +10,7 @@ info:
 servers:
   - url: http://ims:8100
     description: Inside the takehome docker network
-  - url: http://localhost:8100
+  - url: http://localhost:48100
     description: From the host
 security:
   - bearerAuth: []

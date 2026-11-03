@@ -11,7 +11,7 @@ services:
       PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}
       PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY is not set, copy .env.dist to .env}
     ports:
-      - '8000:8000'
+      - '48000:8000'
     depends_on:
       capi-db:
         condition: service_healthy

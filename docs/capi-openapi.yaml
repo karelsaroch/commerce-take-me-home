@@ -8,7 +8,7 @@ servers:
     url: 'http://capi:8000'
     description: 'Inside the takehome docker network'
   -
-    url: 'http://localhost:8000'
+    url: 'http://localhost:48000'
     description: 'From the host'
 paths:
   /api/coupons:

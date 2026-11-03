@@ -23,7 +23,7 @@ info:
 servers:
   - url: http://price-service:8080
     description: Inside the docker network
-  - url: http://localhost:8080
+  - url: http://localhost:48080
     description: From the host
 security:
   - bearerAuth: []

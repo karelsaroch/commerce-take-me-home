@@ -5,7 +5,7 @@ services:
       target: dev
     command: ['sh', '-c', 'yarn install --immutable && yarn dev']
     ports:
-      - '3000:3000'
+      - '43000:3000'
     environment:
       PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}
       PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY must be set, copy .env.dist to .env}
