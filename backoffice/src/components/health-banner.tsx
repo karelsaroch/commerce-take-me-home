@@ -1,11 +1,11 @@
-import { isBffHealthy } from '@/lib/api/bff';
-import { bffBaseUrl } from '@/lib/api/bff-fetch';
+import { isPriceServiceHealthy } from '@/lib/api/price-service';
+import { priceServiceBaseUrl } from '@/lib/api/price-service-fetch';
 import { cn } from '@/lib/utils';
 import { connection } from 'next/server';
 
 export async function HealthBanner() {
   await connection();
-  const healthy = await isBffHealthy();
+  const healthy = await isPriceServiceHealthy();
   return (
     <div
       role='status'
@@ -15,8 +15,8 @@ export async function HealthBanner() {
       )}
     >
       {healthy
-        ? `BFF healthy at ${bffBaseUrl()}`
-        : `BFF not reachable at ${bffBaseUrl()}`}
+        ? `Price service healthy at ${priceServiceBaseUrl()}`
+        : `Price service not reachable at ${priceServiceBaseUrl()}`}
     </div>
   );
 }

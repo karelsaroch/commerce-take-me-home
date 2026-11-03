@@ -1,7 +1,6 @@
 monolog:
     channels:
         - deprecation
-        - webhook
 
 when@dev:
     monolog:

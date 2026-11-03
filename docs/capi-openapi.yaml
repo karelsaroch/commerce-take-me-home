@@ -1,8 +1,8 @@
 openapi: 3.0.0
 info:
   title: 'Commerce API (CAPI)'
-  description: "Prepared backend for the commerce take-home. Read-only access to orders, customers and payments,\nrefunds with idempotency, static exchange rates, and signed webhooks.\n\nAuthentication: every `/api/*` route except `/api/health`, `/api/doc*` and `/api/_dev/*` requires\n`Authorization: Bearer <CAPI_API_KEY>`.\n\nMoney is always an integer `amountMinor` (cents, haléře, pence) plus an ISO 4217 `currency`.\n\nWebhooks: CAPI POSTs a `PaymentEvent` JSON body to `WEBHOOK_TARGET_URL` for `payment.succeeded`,\n`payment.failed` and `refund.succeeded`. The `X-Capi-Signature` header carries\n`sha256=<lowercase hex HMAC-SHA256 of the raw request body, keyed with CAPI_WEBHOOK_SECRET>`.\n`X-Capi-Event-Id` repeats the event id; the same event can be delivered more than once.\nA `refund.succeeded` event is sent after every successful refund. `POST /api/_dev/emit-webhook`\nsends one on demand.\n"
-  version: 1.0.0
+  description: "Prepared backend for the commerce take-home. Products with prices per currency, product discounts,\ncoupon definitions, static exchange rates, and orders. CAPI does not price anything itself: `POST\n/api/orders` asks the price service for a quote and stores what it gets. Coupons have no usage limits\nand are reusable. Customers live in IMS, orders carry their `customerId`.\n\nAuthentication: every `/api/*` route except `/api/health` and `/api/doc*` requires\n`Authorization: Bearer <CAPI_API_KEY>`.\n\nMoney is always an integer number of minor units (cents, haléře, pence) plus an ISO 4217 currency.\nExchange rates are decimal strings.\n"
+  version: 3.0.0
 servers:
   -
     url: 'http://capi:8000'
@@ -11,101 +11,78 @@ servers:
     url: 'http://localhost:8000'
     description: 'From the host'
 paths:
-  /api/customers:
+  /api/coupons:
     get:
       tags:
-        - Customers
-      summary: 'Fetch up to 50 customers in one call'
-      operationId: get_customers_batch
+        - Coupons
+      summary: 'List coupons by code'
+      description: 'CAPI holds coupon definitions only; it does not track how often a coupon was used.'
+      operationId: get_coupons_list
       parameters:
         -
-          name: ids
+          name: page
           in: query
-          description: 'Comma-separated customer ids, at most 50. Unknown ids are left out of the result.'
-          required: true
+          required: false
           schema:
-            type: string
-            default: ''
+            type: integer
+            default: 1
+            minimum: 0
+            exclusiveMinimum: true
+        -
+          name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+            maximum: 50
+            minimum: 1
       responses:
         '200':
-          description: 'Customers found'
+          description: 'One page of coupons, ordered by code. The total number of coupons is in X-Total-Count.'
+          headers:
+            X-Total-Count:
+              description: 'Total number of coupons'
+              schema:
+                type: integer
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/CustomerResponse'
+                  $ref: '#/components/schemas/CouponResponse'
         '422':
-          description: 'Missing ids, more than 50, or not uuids'
+          description: 'Invalid paging, e.g. limit above 50'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/api/customers/{id}':
+  '/api/coupons/{code}':
     get:
       tags:
-        - Customers
-      summary: 'Customer detail'
-      operationId: get_customers_detail
+        - Coupons
+      summary: 'Coupon by code (exact, case-sensitive)'
+      operationId: get_coupons_detail
       parameters:
         -
-          name: id
+          name: code
           in: path
           required: true
           schema:
             type: string
-            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[13-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
       responses:
         '200':
-          description: 'The customer'
+          description: 'The coupon'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomerResponse'
+                $ref: '#/components/schemas/CouponResponse'
         '404':
-          description: 'Unknown customer'
+          description: 'Unknown coupon code'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /api/_dev/emit-webhook:
-    post:
-      tags:
-        - 'Dev helpers'
-      summary: 'Send a webhook on demand'
-      description: 'Sends one signed PaymentEvent to WEBHOOK_TARGET_URL right now and reports how the receiver answered. Built from the latest payment with the matching status (payment.*) or the latest refund (refund.succeeded) of the order. No authentication.'
-      operationId: post_dev_emit_webhook
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EmitWebhookRequest'
-      responses:
-        '200':
-          description: 'The event that was sent and the delivery result'
-          content:
-            application/json:
-              schema:
-                properties:
-                  delivered: { type: boolean }
-                  statusCode: { type: integer, nullable: true }
-                  error: { type: string, nullable: true }
-                  event: { $ref: '#/components/schemas/PaymentEvent' }
-                type: object
-        '404':
-          description: 'Unknown order'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '422':
-          description: 'The order has no payment or refund for this event type'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-      security: []
   /api/exchange-rates:
     get:
       tags:
@@ -169,6 +146,8 @@ paths:
             type: string
             nullable: true
             default: null
+            maxLength: 64
+            minLength: 1
         -
           name: page
           in: query
@@ -207,6 +186,37 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - Orders
+      summary: 'Place an order, priced by the price service'
+      description: 'Asks the price service for a quote (`POST {PRICE_SERVICE_BASE_URL}/quotes`, bearer `PRICE_SERVICE_API_KEY`, a new `X-Request-Id` per call, 5 s timeout) and stores the order with status `placed`. The quote id, `totalMinor` and `lines` are recorded exactly as the price service returned them; CAPI does not price anything and does not check the quote.'
+      operationId: post_orders_create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: 'The new order'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '422':
+          description: 'Invalid body or unknown product'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: 'The price service failed, timed out or answered something that is not a quote. No order was stored.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpstreamError'
   '/api/orders/{id}':
     get:
       tags:
@@ -234,21 +244,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/api/orders/{id}/refund':
+  '/api/orders/{id}/cancel':
     post:
       tags:
         - Orders
-      summary: 'Refund part or all of a paid order'
-      operationId: post_orders_refund
+      summary: 'Cancel an order'
+      description: 'Sets the status to `cancelled`.'
+      operationId: post_orders_cancel
       parameters:
-        -
-          name: Idempotency-Key
-          in: header
-          description: 'Required. Retrying with the same key and body replays the original response (header Idempotent-Replayed: true) instead of refunding twice. Reusing a key with a different body is rejected.'
-          required: true
-          schema:
-            type: string
-            maxLength: 255
         -
           name: id
           in: path
@@ -256,25 +259,13 @@ paths:
           schema:
             type: string
             pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[13-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RefundRequest'
       responses:
-        '201':
-          description: 'Refund created, or replayed'
+        '200':
+          description: 'The cancelled order'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RefundResponse'
-        '400':
-          description: 'Missing Idempotency-Key'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/OrderResponse'
         '404':
           description: 'Unknown order'
           content:
@@ -282,47 +273,79 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '409':
-          description: 'Amount exceeds paid minus already refunded'
+          description: 'The order is already cancelled'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '422':
-          description: 'Invalid body, currency differs from the order currency, or key reused with a different body'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-  /api/payments:
+  /api/products:
     get:
       tags:
-        - Payments
-      summary: 'Payment attempts of one or more orders, oldest first'
-      operationId: get_payments_by_order
-      parameters:
-        -
-          name: orderId
-          in: query
-          description: 'An order id, or up to 50 comma-separated order ids.'
-          required: true
-          schema:
-            type: string
-            default: ''
+        - Products
+      summary: 'All products with their prices'
+      operationId: get_products_list
       responses:
         '200':
-          description: 'Payment attempts. An order can have several, e.g. two failed then one succeeded.'
+          description: 'Products ordered by id'
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/PaymentResponse'
-        '422':
-          description: 'Missing orderId, more than 50, or not uuids'
+                  $ref: '#/components/schemas/ProductResponse'
+  '/api/products/{id}':
+    get:
+      tags:
+        - Products
+      summary: 'Product detail'
+      operationId: get_products_detail
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'The product'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        '404':
+          description: 'Unknown product'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/product-discounts:
+    get:
+      tags:
+        - 'Product discounts'
+      summary: 'Product discounts'
+      description: 'Includes expired and future discounts; check `validFrom`/`validTo` yourself. At most one discount per product is valid at any moment.'
+      operationId: get_product_discounts_list
+      parameters:
+        -
+          name: productId
+          in: query
+          description: 'Only discounts of this product.'
+          required: false
+          schema:
+            type: string
+            example: prod_003
+            nullable: true
+            default: null
+      responses:
+        '200':
+          description: 'Discounts ordered by id'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductDiscountResponse'
 components:
   schemas:
     Error:
@@ -332,7 +355,7 @@ components:
       properties:
         error:
           type: string
-          example: refund_exceeds_refundable
+          example: order_already_cancelled
         message:
           type: string
         violations:
@@ -345,37 +368,73 @@ components:
                 type: string
             type: object
       type: object
-    WebhookEventType:
-      type: string
-      enum:
-        - payment.succeeded
-        - payment.failed
-        - refund.succeeded
-    EmitWebhookRequest:
+    UpstreamError:
+      required:
+        - error
+      properties:
+        error:
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              enum:
+                - PRICE_SERVICE_UNAVAILABLE
+            message:
+              type: string
+          type: object
+      type: object
+    OrderLine:
+      description: 'One quote line as returned by the price service. CAPI stores it without validation.'
       required:
         - type
-        - orderId
+        - label
+        - amountMinor
+        - applied
       properties:
         type:
-          $ref: '#/components/schemas/WebhookEventType'
-        orderId:
           type: string
-          format: uuid
-        eventId:
-          description: 'Reuse an event id to simulate a redelivery of the same event.'
+          enum:
+            - base
+            - discount
+        kind:
+          description: 'Set on `discount` lines.'
           type: string
-          format: uuid
-          nullable: true
-          default: null
+          enum:
+            - product_discount
+            - coupon
+            - segment
+        code:
+          description: 'The coupon code, on `coupon` lines.'
+          type: string
+        label:
+          type: string
+        amountMinor:
+          description: 'Minor units of the order currency. Positive for `base`, negative for discounts.'
+          type: integer
+        applied:
+          description: 'False for the discount that lost to the higher one.'
+          type: boolean
+      type: object
+    PageQuery:
+      properties:
+        page:
+          type: integer
+          default: 1
+          minimum: 0
+          exclusiveMinimum: true
+        limit:
+          type: integer
+          default: 20
+          maximum: 50
+          minimum: 1
       type: object
     OrderStatus:
       type: string
       enum:
-        - pending
-        - paid
-        - failed
-        - refunded
-        - partially_refunded
+        - placed
+        - cancelled
     OrderListQuery:
       properties:
         status:
@@ -392,6 +451,8 @@ components:
           type: string
           nullable: true
           default: null
+          maxLength: 64
+          minLength: 1
         page:
           type: integer
           default: 1
@@ -403,156 +464,110 @@ components:
           maximum: 50
           minimum: 1
       type: object
-    RefundRequest:
+    Currency:
+      type: string
+      enum:
+        - USD
+        - EUR
+        - CZK
+        - GBP
+    CreateOrderRequest:
       required:
-        - amountMinor
-        - currency
-        - reason
-      properties:
-        amountMinor:
-          description: 'Amount to refund in minor units. At most paid minus already refunded.'
-          type: integer
-          example: 5000
-          minimum: 0
-          exclusiveMinimum: true
-        currency:
-          description: 'ISO 4217 code. Must equal the order currency.'
-          type: string
-          pattern: '[A-Z]{3}'
-          example: EUR
-        reason:
-          type: string
-          example: 'Customer request'
-          maxLength: 255
-      type: object
-    CustomerResponse:
-      required:
-        - id
-        - name
-        - email
-        - country
-        - createdAt
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-        email:
-          type: string
-          format: email
-        country:
-          description: 'ISO 3166-1 alpha-2'
-          type: string
-          example: CZ
-        createdAt:
-          type: string
-          format: date-time
-      type: object
-    PaymentEventData:
-      required:
-        - orderId
-        - amountMinor
+        - customerId
+        - productId
         - currency
       properties:
-        orderId:
+        customerId:
+          description: 'Customer id as known to IMS. Not checked against IMS by CAPI.'
           type: string
-        paymentId:
+          example: cus_001
+          maxLength: 64
+        productId:
+          description: 'Must be an existing product.'
           type: string
-          nullable: true
-        refundId:
-          type: string
-          nullable: true
-        amountMinor:
-          type: integer
+          example: prod_003
+          maxLength: 40
         currency:
+          $ref: '#/components/schemas/Currency'
+        couponCode:
+          description: 'Optional coupon code, passed to the price service as is.'
           type: string
-        failureReason:
-          type: string
+          example: SAVE15
           nullable: true
+          default: null
+          maxLength: 64
+          minLength: 1
       type: object
-    PaymentEvent:
+    CouponResponse:
       required:
-        - id
-        - type
-        - occurredAt
-        - data
+        - code
+        - kind
+        - value
+        - validFrom
+        - validTo
+        - productIds
       properties:
-        id:
-          description: 'Event id. Stable across redeliveries of the same event.'
+        code:
           type: string
-          format: uuid
-        type:
+          example: SAVE15
+        kind:
           type: string
           enum:
-            - payment.succeeded
-            - payment.failed
-            - refund.succeeded
-        occurredAt:
-          type: string
-          format: date-time
-        data:
-          $ref: '#/components/schemas/PaymentEventData'
-      type: object
-    RefundResponse:
-      required:
-        - id
-        - orderId
-        - amountMinor
-        - currency
-        - reason
-        - status
-        - createdAt
-      properties:
-        id:
-          type: string
-          format: uuid
-        orderId:
-          type: string
-          format: uuid
-        amountMinor:
+            - percent
+            - fixed
+        value:
+          description: '`percent`: whole percent (15 = 15 %). `fixed`: amount in minor units of `currency`.'
           type: integer
+          example: 15
         currency:
+          description: 'Currency of a `fixed` value and of `minOrderMinor`. Null for a percent coupon without a minimum order. May differ from the quote currency.'
           type: string
+          nullable: true
           enum:
             - USD
             - EUR
             - CZK
             - GBP
-        reason:
-          type: string
-        status:
-          type: string
-          enum:
-            - succeeded
-        createdAt:
+        validFrom:
+          description: Inclusive.
           type: string
           format: date-time
+        validTo:
+          description: Inclusive.
+          type: string
+          format: date-time
+        productIds:
+          description: 'Products the coupon applies to. Empty means any product.'
+          type: array
+          items:
+            type: string
+            example: prod_003
+        minOrderMinor:
+          description: 'Minimum base price (product price in the quote currency) for the coupon to apply, in minor units of `currency`, converted when the quote currency differs. Null means no minimum.'
+          type: integer
+          example: 10000
+          nullable: true
       type: object
     OrderResponse:
       required:
         - id
         - customerId
-        - product
-        - amountMinor
+        - productId
         - currency
+        - totalMinor
+        - lines
         - status
         - createdAt
-        - updatedAt
-        - refunds
       properties:
         id:
           type: string
           format: uuid
         customerId:
           type: string
-          format: uuid
-        product:
+          example: cus_001
+        productId:
           type: string
-          example: 'FTMO Challenge 100k'
-        amountMinor:
-          description: 'Order price in minor units.'
-          type: integer
+          example: prod_003
         currency:
           type: string
           enum:
@@ -560,68 +575,102 @@ components:
             - EUR
             - CZK
             - GBP
+        couponCode:
+          description: 'Coupon code the order was placed with, as sent by the client. It may have been rejected; the lines tell.'
+          type: string
+          example: SAVE15
+          nullable: true
+        quoteId:
+          description: 'Quote id returned by the price service. Null for historical orders placed before the price service existed.'
+          type: string
+          example: q_7f3a9c
+          nullable: true
+        totalMinor:
+          description: 'Order total in minor units of `currency`, as quoted by the price service.'
+          type: integer
+          example: 17311
+        lines:
+          description: 'Quote lines as the price service returned them, stored without validation.'
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderLine'
         status:
           type: string
           enum:
-            - pending
-            - paid
-            - failed
-            - refunded
-            - partially_refunded
+            - placed
+            - cancelled
         createdAt:
           type: string
           format: date-time
-        updatedAt:
-          type: string
-          format: date-time
-        refunds:
-          type: array
-          items:
-            $ref: '#/components/schemas/RefundResponse'
       type: object
-    PaymentResponse:
+    ProductResponse:
       required:
         - id
-        - orderId
-        - attempt
-        - amountMinor
-        - currency
-        - status
-        - provider
-        - createdAt
+        - name
+        - prices
       properties:
         id:
           type: string
-          format: uuid
-        orderId:
+          example: prod_003
+        name:
           type: string
-          format: uuid
-        attempt:
-          description: '1 for the first attempt on the order, 2 for the retry, and so on.'
+          example: 'Professional plan'
+        prices:
+          description: 'Price in minor units per currency. Every product has a price in every currency; prices are set per currency, not converted.'
+          properties:
+            USD:
+              type: integer
+              example: 19900
+            EUR:
+              type: integer
+              example: 18499
+            CZK:
+              type: integer
+              example: 479000
+            GBP:
+              type: integer
+              example: 15999
+          type: object
+      type: object
+    ProductDiscountResponse:
+      required:
+        - id
+        - productId
+        - kind
+        - value
+        - validFrom
+        - validTo
+      properties:
+        id:
+          type: string
+          example: pd_002
+        productId:
+          type: string
+          example: prod_003
+        kind:
+          type: string
+          enum:
+            - percent
+            - fixed
+        value:
+          description: '`percent`: whole percent (10 = 10 %). `fixed`: amount in minor units of `currency`.'
           type: integer
-        amountMinor:
-          type: integer
+          example: 10
         currency:
+          description: 'Set only for `fixed`. May differ from the quote currency.'
           type: string
+          nullable: true
           enum:
             - USD
             - EUR
             - CZK
             - GBP
-        status:
+        validFrom:
+          description: Inclusive.
           type: string
-          enum:
-            - pending
-            - succeeded
-            - failed
-        provider:
-          type: string
-          example: card
-        failureReason:
-          type: string
-          example: insufficient_funds
-          nullable: true
-        createdAt:
+          format: date-time
+        validTo:
+          description: Inclusive.
           type: string
           format: date-time
       type: object
@@ -634,16 +683,17 @@ security:
     bearerAuth: []
 tags:
   -
-    name: Customers
-  -
-    name: 'Dev helpers'
+    name: Coupons
   -
     name: 'Exchange rates'
   -
     name: Orders
   -
-    name: Payments
+    name: Products
   -
     name: Health
     description: Health
+  -
+    name: 'Product discounts'
+    description: 'Product discounts'
 

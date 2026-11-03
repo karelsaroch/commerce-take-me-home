@@ -2,22 +2,18 @@ nelmio_api_doc:
     documentation:
         info:
             title: Commerce API (CAPI)
-            version: 1.0.0
+            version: 3.0.0
             description: |
-                Prepared backend for the commerce take-home. Read-only access to orders, customers and payments,
-                refunds with idempotency, static exchange rates, and signed webhooks.
+                Prepared backend for the commerce take-home. Products with prices per currency, product discounts,
+                coupon definitions, static exchange rates, and orders. CAPI does not price anything itself: `POST
+                /api/orders` asks the price service for a quote and stores what it gets. Coupons have no usage limits
+                and are reusable. Customers live in IMS, orders carry their `customerId`.
 
-                Authentication: every `/api/*` route except `/api/health`, `/api/doc*` and `/api/_dev/*` requires
+                Authentication: every `/api/*` route except `/api/health` and `/api/doc*` requires
                 `Authorization: Bearer <CAPI_API_KEY>`.
 
-                Money is always an integer `amountMinor` (cents, haléře, pence) plus an ISO 4217 `currency`.
-
-                Webhooks: CAPI POSTs a `PaymentEvent` JSON body to `WEBHOOK_TARGET_URL` for `payment.succeeded`,
-                `payment.failed` and `refund.succeeded`. The `X-Capi-Signature` header carries
-                `sha256=<lowercase hex HMAC-SHA256 of the raw request body, keyed with CAPI_WEBHOOK_SECRET>`.
-                `X-Capi-Event-Id` repeats the event id; the same event can be delivered more than once.
-                A `refund.succeeded` event is sent after every successful refund. `POST /api/_dev/emit-webhook`
-                sends one on demand.
+                Money is always an integer number of minor units (cents, haléře, pence) plus an ISO 4217 currency.
+                Exchange rates are decimal strings.
         servers:
             - url: http://capi:8000
               description: Inside the takehome docker network
@@ -35,7 +31,7 @@ nelmio_api_doc:
                     properties:
                         error:
                             type: string
-                            example: refund_exceeds_refundable
+                            example: order_already_cancelled
                         message:
                             type: string
                         violations:
@@ -47,6 +43,42 @@ nelmio_api_doc:
                                         type: string
                                     message:
                                         type: string
+                UpstreamError:
+                    type: object
+                    required: [error]
+                    properties:
+                        error:
+                            type: object
+                            required: [code, message]
+                            properties:
+                                code:
+                                    type: string
+                                    enum: [PRICE_SERVICE_UNAVAILABLE]
+                                message:
+                                    type: string
+                OrderLine:
+                    type: object
+                    description: One quote line as returned by the price service. CAPI stores it without validation.
+                    required: [type, label, amountMinor, applied]
+                    properties:
+                        type:
+                            type: string
+                            enum: [base, discount]
+                        kind:
+                            type: string
+                            enum: [product_discount, coupon, segment]
+                            description: Set on `discount` lines.
+                        code:
+                            type: string
+                            description: The coupon code, on `coupon` lines.
+                        label:
+                            type: string
+                        amountMinor:
+                            type: integer
+                            description: Minor units of the order currency. Positive for `base`, negative for discounts.
+                        applied:
+                            type: boolean
+                            description: False for the discount that lost to the higher one.
         security:
             - bearerAuth: []
     areas:

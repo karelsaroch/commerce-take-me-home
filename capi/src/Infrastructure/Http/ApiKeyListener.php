@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 #[AsEventListener(event: KernelEvents::REQUEST, priority: 256)]
 final readonly class ApiKeyListener
 {
-    private const array PUBLIC_PATH_PREFIXES = ['/api/health', '/api/doc', '/api/_dev/'];
+    private const array PUBLIC_PATH_PREFIXES = ['/api/health', '/api/doc'];
 
     public function __construct(
         #[Autowire(env: 'CAPI_API_KEY')]

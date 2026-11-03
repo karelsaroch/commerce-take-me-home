@@ -1,0 +1,4142 @@
+[
+  {
+    "id": "3a7843af-e0de-448f-a6e1-28c63f8a6ef5",
+    "customerId": "cus_016",
+    "productId": "prod_003",
+    "currency": "GBP",
+    "couponCode": "CZK250",
+    "quoteId": null,
+    "totalMinor": 15145,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 15999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -854,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "CZK250",
+        "label": "Coupon CZK250 (250.00 CZK)",
+        "amountMinor": -847,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 0,
+    "createdTime": "04:12:40"
+  },
+  {
+    "id": "ecffa718-55c4-4618-b0d2-908b75269508",
+    "customerId": "cus_047",
+    "productId": "prod_008",
+    "currency": "EUR",
+    "couponCode": "SPRING2031",
+    "quoteId": null,
+    "totalMinor": 30875,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 32500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -1625,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 0,
+    "createdTime": "04:05:41"
+  },
+  {
+    "id": "251759b7-30f9-4378-bd39-b147600db389",
+    "customerId": "cus_017",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 16624,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -875,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 1,
+    "createdTime": "22:42:09"
+  },
+  {
+    "id": "e8d9a0df-195e-4665-85e9-af48ad74d6e3",
+    "customerId": "cus_028",
+    "productId": "prod_007",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 6161,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 6850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -689,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 1,
+    "createdTime": "14:03:03"
+  },
+  {
+    "id": "718f8501-6375-4e8b-9bdb-6ebcebc44e95",
+    "customerId": "cus_005",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 45999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 1,
+    "createdTime": "01:51:00"
+  },
+  {
+    "id": "ce347b16-f608-4717-a744-7ef71076db69",
+    "customerId": "cus_021",
+    "productId": "prod_001",
+    "currency": "EUR",
+    "couponCode": "PRO20",
+    "quoteId": null,
+    "totalMinor": 4500,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 1,
+    "createdTime": "01:40:15"
+  },
+  {
+    "id": "8a2715ae-27f2-47dc-9b7d-13a0262f345c",
+    "customerId": "cus_036",
+    "productId": "prod_006",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 2799,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2799,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 2,
+    "createdTime": "23:02:49"
+  },
+  {
+    "id": "03c9f726-9dbb-4014-a4db-3fd209b108c5",
+    "customerId": "cus_019",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": "FLAT10EUR",
+    "quoteId": null,
+    "totalMinor": 44999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT10EUR",
+        "label": "Coupon FLAT10EUR (10.00 EUR)",
+        "amountMinor": -1000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 2,
+    "createdTime": "16:06:50"
+  },
+  {
+    "id": "b797b004-a957-4e9e-8d26-dd674193cba4",
+    "customerId": "cus_057",
+    "productId": "prod_001",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4500,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 2,
+    "createdTime": "02:42:31"
+  },
+  {
+    "id": "d5d06a1d-a9c3-49e7-95b3-1018aca21183",
+    "customerId": "cus_021",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 119000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 3,
+    "createdTime": "16:55:45"
+  },
+  {
+    "id": "781c1167-1537-4305-a219-3e25070edc60",
+    "customerId": "cus_041",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": "HUGE5000",
+    "quoteId": null,
+    "totalMinor": 0,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "HUGE5000",
+        "label": "Coupon HUGE5000 (5000.00 USD)",
+        "amountMinor": -2999000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 4,
+    "createdTime": "20:35:50"
+  },
+  {
+    "id": "1e6c983e-788e-458d-90b8-951ed68f17d7",
+    "customerId": "cus_058",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 17910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -1990,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 4,
+    "createdTime": "16:23:41"
+  },
+  {
+    "id": "9c1c24df-1cb2-4706-9340-5e28479bdb22",
+    "customerId": "cus_001",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": "ENT15",
+    "quoteId": null,
+    "totalMinor": 119000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 4,
+    "createdTime": "07:40:35"
+  },
+  {
+    "id": "42b44e58-d3e5-4225-a3ac-f9621ba54a80",
+    "customerId": "cus_051",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 4,
+    "createdTime": "05:59:15"
+  },
+  {
+    "id": "d20ec507-d119-4ee5-81b3-82762e767876",
+    "customerId": "cus_056",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": "GBP8",
+    "quoteId": null,
+    "totalMinor": 3880,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "GBP8",
+        "label": "Coupon GBP8 (8.00 GBP)",
+        "amountMinor": -1020,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "22:36:18"
+  },
+  {
+    "id": "31e8b06f-f769-41a7-9d4c-461eb79a58ae",
+    "customerId": "cus_013",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": "SUMMER2025",
+    "quoteId": null,
+    "totalMinor": 215910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 5,
+    "createdTime": "21:50:32"
+  },
+  {
+    "id": "bd41aa38-7511-4f34-a804-310b9d27efb9",
+    "customerId": "cus_041",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 17870,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -500,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -941,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "19:50:12"
+  },
+  {
+    "id": "3e5ae904-f738-449d-8b93-8c59a6a37bcd",
+    "customerId": "cus_056",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 27900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "17:26:06"
+  },
+  {
+    "id": "1be54ea8-85ce-420e-bc1a-b61b31be1d46",
+    "customerId": "cus_017",
+    "productId": "prod_005",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 104894,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 129900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -19485,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -5521,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "06:34:52"
+  },
+  {
+    "id": "5e064ffb-adda-471f-bb70-edd94a5d56c1",
+    "customerId": "cus_050",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 5,
+    "createdTime": "02:37:38"
+  },
+  {
+    "id": "1372a456-c452-42da-90db-7d07f2bb46c1",
+    "customerId": "cus_034",
+    "productId": "prod_002",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 8464,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 9900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -990,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -446,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "01:37:33"
+  },
+  {
+    "id": "775c0327-dee7-4851-bf1e-1a6da0aff798",
+    "customerId": "cus_015",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": "FLAT10EUR",
+    "quoteId": null,
+    "totalMinor": 93785,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT10EUR",
+        "label": "Coupon FLAT10EUR (10.00 EUR)",
+        "amountMinor": -25215,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 5,
+    "createdTime": "00:01:26"
+  },
+  {
+    "id": "f235defa-42ae-4652-ba26-6e291172182d",
+    "customerId": "cus_051",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 27900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 6,
+    "createdTime": "10:04:05"
+  },
+  {
+    "id": "3a4bda7d-9e09-4676-b2bc-f53cca1fb7c6",
+    "customerId": "cus_002",
+    "productId": "prod_006",
+    "currency": "GBP",
+    "couponCode": "HUGE5000",
+    "quoteId": null,
+    "totalMinor": 0,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2399,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "HUGE5000",
+        "label": "Coupon HUGE5000 (5000.00 USD)",
+        "amountMinor": -2399,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 6,
+    "createdTime": "08:20:38"
+  },
+  {
+    "id": "d6f1c647-9600-4f4e-a158-d7137585420a",
+    "customerId": "cus_004",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 215910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -23990,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 7,
+    "createdTime": "22:29:28"
+  },
+  {
+    "id": "32e56b8f-74dc-4a69-a092-b86b3c83fa2d",
+    "customerId": "cus_027",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 1199000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 7,
+    "createdTime": "21:46:16"
+  },
+  {
+    "id": "e2cd4714-3e15-4ff0-a9cd-4489918ad985",
+    "customerId": "cus_046",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 45999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 7,
+    "createdTime": "21:19:55"
+  },
+  {
+    "id": "01d8c2c4-39f6-4268-80d1-4dc8bdc37bbc",
+    "customerId": "cus_052",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": "CZK250",
+    "quoteId": null,
+    "totalMinor": 45008,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "CZK250",
+        "label": "Coupon CZK250 (250.00 CZK)",
+        "amountMinor": -991,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 7,
+    "createdTime": "14:21:15"
+  },
+  {
+    "id": "dbd3d6fd-0662-4552-8a90-fee23704cb20",
+    "customerId": "cus_011",
+    "productId": "prod_007",
+    "currency": "USD",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 5272,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7450,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -750,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -2178,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 7,
+    "createdTime": "03:53:07"
+  },
+  {
+    "id": "631a9f3f-42fd-41ed-8b6e-5288bd6def24",
+    "customerId": "cus_039",
+    "productId": "prod_007",
+    "currency": "EUR",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 6161,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 6850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -689,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -459,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 8,
+    "createdTime": "19:21:50"
+  },
+  {
+    "id": "1c34e0a5-f818-4fb5-bed2-dfc34adafa55",
+    "customerId": "cus_032",
+    "productId": "prod_008",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 32500,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 32500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 9,
+    "createdTime": "17:03:41"
+  },
+  {
+    "id": "ab5d4faa-3951-41f4-90a5-bd828c3d92b7",
+    "customerId": "cus_038",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": "BIGSALE25",
+    "quoteId": null,
+    "totalMinor": 899250,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "BIGSALE25",
+        "label": "Coupon BIGSALE25 (25 %)",
+        "amountMinor": -299750,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 9,
+    "createdTime": "07:45:44"
+  },
+  {
+    "id": "5603e39f-7d6f-4538-b0ca-fd18abb0dcd2",
+    "customerId": "cus_012",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 43699,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -2300,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 10,
+    "createdTime": "23:09:46"
+  },
+  {
+    "id": "9870a7f8-534d-4a30-8e09-3196c8ea9bd5",
+    "customerId": "cus_002",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 2549150,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 11,
+    "createdTime": "18:25:54"
+  },
+  {
+    "id": "11503a38-6bce-4642-94bd-205aeff9fddd",
+    "customerId": "cus_022",
+    "productId": "prod_005",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 89165,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 104900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -15735,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 11,
+    "createdTime": "10:35:01"
+  },
+  {
+    "id": "15e1411b-cde8-4a0d-b006-ef241e7fbf02",
+    "customerId": "cus_020",
+    "productId": "prod_004",
+    "currency": "USD",
+    "couponCode": "SPRING2031",
+    "quoteId": null,
+    "totalMinor": 49900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 49900,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 12,
+    "createdTime": "04:06:10"
+  },
+  {
+    "id": "f30cd776-fdb6-4f19-9f32-6c25be570246",
+    "customerId": "cus_003",
+    "productId": "prod_007",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 5094,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 5950,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -588,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -268,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 13,
+    "createdTime": "23:56:59"
+  },
+  {
+    "id": "bff513d4-5e37-4c0c-9854-26ddeb453c6d",
+    "customerId": "cus_042",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 17499,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 13,
+    "createdTime": "21:43:50"
+  },
+  {
+    "id": "05274e14-69dc-4e82-8ca5-dd935281f02e",
+    "customerId": "cus_025",
+    "productId": "prod_006",
+    "currency": "GBP",
+    "couponCode": "MIN100USD",
+    "quoteId": null,
+    "totalMinor": 2399,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2399,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 13,
+    "createdTime": "10:57:47"
+  },
+  {
+    "id": "6fbae375-da96-4fe7-94d0-98510f3fdbaf",
+    "customerId": "cus_019",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": "SUMMER2025",
+    "quoteId": null,
+    "totalMinor": 45999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 13,
+    "createdTime": "04:43:13"
+  },
+  {
+    "id": "01655ada-c7fd-4ac7-9656-63343fb28d84",
+    "customerId": "cus_003",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 26505,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -1395,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 14,
+    "createdTime": "22:03:05"
+  },
+  {
+    "id": "1047ce1b-d0a0-4e6d-b7b3-c7f3fcdfdf39",
+    "customerId": "cus_012",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": "WELCOME100",
+    "quoteId": null,
+    "totalMinor": 66405,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -3495,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 14,
+    "createdTime": "18:38:25"
+  },
+  {
+    "id": "b6462377-a590-4451-a916-e8cb0575db7c",
+    "customerId": "cus_010",
+    "productId": "prod_002",
+    "currency": "USD",
+    "couponCode": "PLUS11",
+    "quoteId": null,
+    "totalMinor": 8811,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 9900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -990,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PLUS11",
+        "label": "Coupon PLUS11 (11 %)",
+        "amountMinor": -1089,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 14,
+    "createdTime": "17:36:20"
+  },
+  {
+    "id": "ece5af78-be63-44a6-a8e8-e750282478cd",
+    "customerId": "cus_006",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 1199000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 14,
+    "createdTime": "00:47:07"
+  },
+  {
+    "id": "5d6d69f0-1ece-4c16-8e94-26b5f89e5bcd",
+    "customerId": "cus_018",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": "NOSUCHCODE",
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 15,
+    "createdTime": "21:25:01"
+  },
+  {
+    "id": "c8b4135c-ed2c-4db4-b685-424d8713020c",
+    "customerId": "cus_053",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 101915,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 16,
+    "createdTime": "18:58:55"
+  },
+  {
+    "id": "4c8dcef0-1b6e-4168-b61b-63a491a2b6f6",
+    "customerId": "cus_010",
+    "productId": "prod_008",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 32500,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 32500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 17,
+    "createdTime": "13:22:18"
+  },
+  {
+    "id": "e1f9382e-aaf0-454f-98a8-430535e6195c",
+    "customerId": "cus_044",
+    "productId": "prod_008",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 849000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 849000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 18,
+    "createdTime": "11:59:41"
+  },
+  {
+    "id": "71a3f53e-0536-4507-b854-7b34e36c3ab7",
+    "customerId": "cus_031",
+    "productId": "prod_006",
+    "currency": "GBP",
+    "couponCode": "FREESTUFF",
+    "quoteId": null,
+    "totalMinor": 2399,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2399,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 19,
+    "createdTime": "12:17:45"
+  },
+  {
+    "id": "31c6324b-5819-4e92-846d-8719fb424268",
+    "customerId": "cus_035",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": "FREESTUFF",
+    "quoteId": null,
+    "totalMinor": 2999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 20,
+    "createdTime": "01:25:19"
+  },
+  {
+    "id": "fb83ee81-981e-438b-b3b9-c08518e2265f",
+    "customerId": "cus_017",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 15817,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -1850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -832,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 21,
+    "createdTime": "21:26:58"
+  },
+  {
+    "id": "1fca1b27-2024-40e2-af80-f185791f4173",
+    "customerId": "cus_033",
+    "productId": "prod_004",
+    "currency": "EUR",
+    "couponCode": "ADDON30",
+    "quoteId": null,
+    "totalMinor": 45999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 45999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 21,
+    "createdTime": "16:50:38"
+  },
+  {
+    "id": "c6d87048-69b2-478d-a28d-c074fc30de13",
+    "customerId": "cus_007",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": "BLACKFRIDAY25",
+    "quoteId": null,
+    "totalMinor": 69900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 21,
+    "createdTime": "15:10:00"
+  },
+  {
+    "id": "c0a1f7ef-e42f-490d-84d0-4bd623634d49",
+    "customerId": "cus_014",
+    "productId": "prod_002",
+    "currency": "EUR",
+    "couponCode": "EQUAL900EUR",
+    "quoteId": null,
+    "totalMinor": 8099,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 8999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "EQUAL900EUR",
+        "label": "Coupon EQUAL900EUR (9.00 EUR)",
+        "amountMinor": -900,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 21,
+    "createdTime": "14:53:39"
+  },
+  {
+    "id": "f11d098f-9737-49ad-ab65-0b1fd205e52d",
+    "customerId": "cus_011",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 1148571,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -50429,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 21,
+    "createdTime": "12:25:43"
+  },
+  {
+    "id": "37be873f-c7e9-4357-9d96-2806266ddb5e",
+    "customerId": "cus_059",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": "EQUAL900EUR",
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 21,
+    "createdTime": "01:49:22"
+  },
+  {
+    "id": "15213ba3-6941-4a21-be02-826b5f174c42",
+    "customerId": "cus_022",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 2999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 21,
+    "createdTime": "00:33:40"
+  },
+  {
+    "id": "d427e400-10c7-4148-9c06-805cf832639a",
+    "customerId": "cus_006",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": "HUGE5000",
+    "quoteId": null,
+    "totalMinor": 0,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "HUGE5000",
+        "label": "Coupon HUGE5000 (5000.00 USD)",
+        "amountMinor": -1199000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "21:58:27"
+  },
+  {
+    "id": "2bab564e-207a-40ad-b6a4-54c1756848c8",
+    "customerId": "cus_007",
+    "productId": "prod_002",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 7199,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -800,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "21:23:17"
+  },
+  {
+    "id": "f4c337ce-8431-4c1c-857c-c029bf2c30e7",
+    "customerId": "cus_030",
+    "productId": "prod_007",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 6161,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 6850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -689,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "21:17:57"
+  },
+  {
+    "id": "0fc24130-8fb1-4f4c-b549-cc4cf11663f2",
+    "customerId": "cus_003",
+    "productId": "prod_002",
+    "currency": "GBP",
+    "couponCode": "PLUS11",
+    "quoteId": null,
+    "totalMinor": 6763,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -800,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PLUS11",
+        "label": "Coupon PLUS11 (11 %)",
+        "amountMinor": -880,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -356,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "20:51:19"
+  },
+  {
+    "id": "8574cc99-f488-4d6c-904b-39c1caa8a68c",
+    "customerId": "cus_051",
+    "productId": "prod_005",
+    "currency": "USD",
+    "couponCode": "SPRING2031",
+    "quoteId": null,
+    "totalMinor": 110415,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 129900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -19485,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "18:51:19"
+  },
+  {
+    "id": "d65cb422-5682-4787-bb03-fa30fe36a517",
+    "customerId": "cus_012",
+    "productId": "prod_001",
+    "currency": "GBP",
+    "couponCode": "FREESTUFF",
+    "quoteId": null,
+    "totalMinor": 3705,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 3900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -195,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "08:42:55"
+  },
+  {
+    "id": "da01ef23-e28a-404c-8f4f-148ce164e462",
+    "customerId": "cus_045",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 17499,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 22,
+    "createdTime": "03:00:05"
+  },
+  {
+    "id": "856abd30-4075-4955-8d38-b87b765a62ef",
+    "customerId": "cus_038",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 69900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "16:25:04"
+  },
+  {
+    "id": "6e3f9dca-c743-4584-869d-7aff920bef6c",
+    "customerId": "cus_032",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 2999,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "16:14:15"
+  },
+  {
+    "id": "262bf2a0-1282-4d7e-90b0-25940607ead0",
+    "customerId": "cus_055",
+    "productId": "prod_005",
+    "currency": "GBP",
+    "couponCode": "ENT15",
+    "quoteId": null,
+    "totalMinor": 84707,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 104900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -15735,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "ENT15",
+        "label": "Coupon ENT15 (15 %)",
+        "amountMinor": -15735,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -4458,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 24,
+    "createdTime": "14:39:57"
+  },
+  {
+    "id": "a93275f6-c662-4a8d-a223-a10aace56d6e",
+    "customerId": "cus_030",
+    "productId": "prod_002",
+    "currency": "GBP",
+    "couponCode": "BLACKFRIDAY25",
+    "quoteId": null,
+    "totalMinor": 7199,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -800,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "11:26:21"
+  },
+  {
+    "id": "971bd141-3c0d-4e20-b3df-edc29080ab67",
+    "customerId": "cus_008",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": "ADDON30",
+    "quoteId": null,
+    "totalMinor": 1994,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "ADDON30",
+        "label": "Coupon ADDON30 (30 %)",
+        "amountMinor": -900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -105,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "04:44:45"
+  },
+  {
+    "id": "361efa85-3220-48d7-8f31-b77e853e3e23",
+    "customerId": "cus_018",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 215910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "03:13:31"
+  },
+  {
+    "id": "d3fa45cf-e29b-406d-afc0-9c7f2e98cee1",
+    "customerId": "cus_040",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 2549150,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -299900,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 24,
+    "createdTime": "00:17:38"
+  },
+  {
+    "id": "217eaec0-45ef-4c1a-a7be-e7d4b919d3c7",
+    "customerId": "cus_005",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 4400,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 25,
+    "createdTime": "05:40:04"
+  },
+  {
+    "id": "68a09622-0258-426e-ba79-16abfa8a3166",
+    "customerId": "cus_054",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 26,
+    "createdTime": "23:29:15"
+  },
+  {
+    "id": "a835dba8-3ca5-4534-bb8d-e61bc4e77ca0",
+    "customerId": "cus_032",
+    "productId": "prod_007",
+    "currency": "GBP",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 5362,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 5950,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -588,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -392,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 26,
+    "createdTime": "14:47:48"
+  },
+  {
+    "id": "68d7fea8-dfb5-43af-8c75-74302cf66c63",
+    "customerId": "cus_012",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": "HUGE5000",
+    "quoteId": null,
+    "totalMinor": 0,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "HUGE5000",
+        "label": "Coupon HUGE5000 (5000.00 USD)",
+        "amountMinor": -2999,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 27,
+    "createdTime": "22:34:49"
+  },
+  {
+    "id": "65c3e24e-a79a-4b90-b10a-d7d7ce999ea6",
+    "customerId": "cus_011",
+    "productId": "prod_002",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 8099,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 8999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 27,
+    "createdTime": "16:57:51"
+  },
+  {
+    "id": "8ba5511e-2dee-4708-a9b2-5898ad3c3430",
+    "customerId": "cus_014",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": "BIGSALE25",
+    "quoteId": null,
+    "totalMinor": 89250,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "BIGSALE25",
+        "label": "Coupon BIGSALE25 (25 %)",
+        "amountMinor": -29750,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 27,
+    "createdTime": "09:01:30"
+  },
+  {
+    "id": "59f5ab35-bc9a-495a-9f35-4e5a617eae7d",
+    "customerId": "cus_033",
+    "productId": "prod_005",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 89165,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 104900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -15735,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 27,
+    "createdTime": "00:23:11"
+  },
+  {
+    "id": "48f9fd9f-1adb-44ad-9ba0-c7fcddb36356",
+    "customerId": "cus_024",
+    "productId": "prod_007",
+    "currency": "EUR",
+    "couponCode": "SAVE15",
+    "quoteId": null,
+    "totalMinor": 5822,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 6850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -689,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "SAVE15",
+        "label": "Coupon SAVE15 (15 %)",
+        "amountMinor": -1028,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 28,
+    "createdTime": "18:43:36"
+  },
+  {
+    "id": "ac0f01a8-e74b-4eec-ba12-025131cb186e",
+    "customerId": "cus_001",
+    "productId": "prod_004",
+    "currency": "GBP",
+    "couponCode": "LOYAL7",
+    "quoteId": null,
+    "totalMinor": 37199,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 39999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "LOYAL7",
+        "label": "Coupon LOYAL7 (7 %)",
+        "amountMinor": -2800,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 28,
+    "createdTime": "17:57:52"
+  },
+  {
+    "id": "39cc3605-9d3d-4c78-8029-05408d644f43",
+    "customerId": "cus_007",
+    "productId": "prod_001",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4500,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 29,
+    "createdTime": "07:47:02"
+  },
+  {
+    "id": "fd81ab09-4fc1-4a3b-9024-539f3f5c4b16",
+    "customerId": "cus_033",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 29,
+    "createdTime": "06:01:08"
+  },
+  {
+    "id": "e6b0cd07-129b-4d2e-9859-e2d3cd5da866",
+    "customerId": "cus_048",
+    "productId": "prod_001",
+    "currency": "EUR",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 4050,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -450,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 29,
+    "createdTime": "03:18:23"
+  },
+  {
+    "id": "cda7ad6b-c052-4368-b020-6fad50d4256a",
+    "customerId": "cus_011",
+    "productId": "prod_008",
+    "currency": "USD",
+    "couponCode": "BIGSALE25",
+    "quoteId": null,
+    "totalMinor": 26250,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 35000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "BIGSALE25",
+        "label": "Coupon BIGSALE25 (25 %)",
+        "amountMinor": -8750,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 29,
+    "createdTime": "01:17:56"
+  },
+  {
+    "id": "c7c74937-b9ff-4ed4-afc2-ff294040bb89",
+    "customerId": "cus_026",
+    "productId": "prod_004",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 1199000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 1199000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 29,
+    "createdTime": "01:09:03"
+  },
+  {
+    "id": "c0eed855-18e5-4fb8-84c3-9b62cb8340b2",
+    "customerId": "cus_003",
+    "productId": "prod_008",
+    "currency": "EUR",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 28975,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 32500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -2000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -1525,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 30,
+    "createdTime": "22:52:59"
+  },
+  {
+    "id": "905d8847-1992-4374-aaa8-2557b70b320d",
+    "customerId": "cus_002",
+    "productId": "prod_007",
+    "currency": "USD",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 6700,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7450,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -750,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -500,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 30,
+    "createdTime": "16:10:11"
+  },
+  {
+    "id": "6531f936-edfe-496c-bcd4-6863a4ea866e",
+    "customerId": "cus_036",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": "CZK250",
+    "quoteId": null,
+    "totalMinor": 44900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "CZK250",
+        "label": "Coupon CZK250 (250.00 CZK)",
+        "amountMinor": -25000,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 30,
+    "createdTime": "14:03:41"
+  },
+  {
+    "id": "f503eaab-03dc-453c-85ae-737f872ca403",
+    "customerId": "cus_020",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 155132,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 30,
+    "createdTime": "02:19:46"
+  },
+  {
+    "id": "fc2c6738-bb1e-478f-8bef-1bd7c1500177",
+    "customerId": "cus_010",
+    "productId": "prod_004",
+    "currency": "USD",
+    "couponCode": "WORKSHOP12",
+    "quoteId": null,
+    "totalMinor": 49900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 49900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 31,
+    "createdTime": "14:31:45"
+  },
+  {
+    "id": "57b61acf-bd06-42c0-8d61-227fd972defd",
+    "customerId": "cus_037",
+    "productId": "prod_003",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 15145,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 15999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -854,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 31,
+    "createdTime": "11:54:51"
+  },
+  {
+    "id": "967dd9f3-c0df-45cb-8e53-9b62a87dd1ca",
+    "customerId": "cus_025",
+    "productId": "prod_007",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 6700,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7450,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -750,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 31,
+    "createdTime": "06:22:55"
+  },
+  {
+    "id": "b796a338-1f61-4f50-8183-08a47a67fb01",
+    "customerId": "cus_043",
+    "productId": "prod_002",
+    "currency": "EUR",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 8099,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 8999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 31,
+    "createdTime": "02:34:27"
+  },
+  {
+    "id": "5ecea7e7-92d9-4134-8602-aca449c9ed81",
+    "customerId": "cus_013",
+    "productId": "prod_004",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 49900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 49900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 32,
+    "createdTime": "13:55:59"
+  },
+  {
+    "id": "6d667553-82bc-40be-a423-2964a831da23",
+    "customerId": "cus_016",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": "GBP8",
+    "quoteId": null,
+    "totalMinor": 2549150,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "GBP8",
+        "label": "Coupon GBP8 (8.00 GBP)",
+        "amountMinor": -23624,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "22:08:34"
+  },
+  {
+    "id": "8c3d0a7e-c3a5-4e64-826c-5cfebd5dc1f3",
+    "customerId": "cus_036",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 155132,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "19:01:09"
+  },
+  {
+    "id": "8344aeaa-1556-4f28-9edd-1a5925e210de",
+    "customerId": "cus_026",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": "HUGE5000",
+    "quoteId": null,
+    "totalMinor": 0,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "HUGE5000",
+        "label": "Coupon HUGE5000 (5000.00 USD)",
+        "amountMinor": -172500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "15:59:21"
+  },
+  {
+    "id": "58c37055-f414-4ff6-9fde-6cd87594ca9d",
+    "customerId": "cus_025",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 155132,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "10:35:34"
+  },
+  {
+    "id": "f04a49fb-5344-4ba7-8a2a-9a1a46404754",
+    "customerId": "cus_010",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 18811,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "07:25:23"
+  },
+  {
+    "id": "9d613b32-74a8-4a41-8024-80176f2b8e1f",
+    "customerId": "cus_005",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 69900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 33,
+    "createdTime": "05:26:27"
+  },
+  {
+    "id": "3f79c444-fe66-4686-b43f-6c65d8f944e7",
+    "customerId": "cus_036",
+    "productId": "prod_007",
+    "currency": "GBP",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 4242,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 5950,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -588,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -1708,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 35,
+    "createdTime": "21:54:16"
+  },
+  {
+    "id": "431fe085-2aae-4b4c-86cc-a71b6b13d400",
+    "customerId": "cus_013",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": "ENT15",
+    "quoteId": null,
+    "totalMinor": 101915,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "ENT15",
+        "label": "Coupon ENT15 (15 %)",
+        "amountMinor": -17985,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 37,
+    "createdTime": "22:28:25"
+  },
+  {
+    "id": "43f4431e-a17c-43c2-918c-b6da4618ec49",
+    "customerId": "cus_006",
+    "productId": "prod_007",
+    "currency": "USD",
+    "couponCode": "save15",
+    "quoteId": null,
+    "totalMinor": 6700,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 7450,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -750,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 37,
+    "createdTime": "12:57:47"
+  },
+  {
+    "id": "2d5bcf32-bbe4-428f-9ef4-4b7105693d7f",
+    "customerId": "cus_018",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": "WELCOME100",
+    "quoteId": null,
+    "totalMinor": 27900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 37,
+    "createdTime": "12:23:52"
+  },
+  {
+    "id": "d11aaac2-2c31-4a64-8112-ac960d75146e",
+    "customerId": "cus_008",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": "FLAT10EUR",
+    "quoteId": null,
+    "totalMinor": 96819,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT10EUR",
+        "label": "Coupon FLAT10EUR (10.00 EUR)",
+        "amountMinor": -1000,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -5096,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 37,
+    "createdTime": "00:43:35"
+  },
+  {
+    "id": "db1bd752-0823-4bdc-b500-42e99e689704",
+    "customerId": "cus_018",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 215910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 38,
+    "createdTime": "15:19:41"
+  },
+  {
+    "id": "194a0b5d-09f6-482c-9f2f-9f70bd4c6060",
+    "customerId": "cus_016",
+    "productId": "prod_004",
+    "currency": "GBP",
+    "couponCode": "FLAT5USD",
+    "quoteId": null,
+    "totalMinor": 39607,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 39999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT5USD",
+        "label": "Coupon FLAT5USD (5.00 USD)",
+        "amountMinor": -392,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 38,
+    "createdTime": "09:08:22"
+  },
+  {
+    "id": "df58bf99-5e92-412f-93d7-6fa5f337b865",
+    "customerId": "cus_031",
+    "productId": "prod_008",
+    "currency": "USD",
+    "couponCode": "save15",
+    "quoteId": null,
+    "totalMinor": 35000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 35000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 39,
+    "createdTime": "00:32:57"
+  },
+  {
+    "id": "ec731425-193b-4d9e-9de6-dad7fea90a32",
+    "customerId": "cus_060",
+    "productId": "prod_001",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 3900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 3900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 39,
+    "createdTime": "00:01:52"
+  },
+  {
+    "id": "0da966a9-fd15-4fc9-912c-35d587785b24",
+    "customerId": "cus_013",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 189471,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -50429,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 40,
+    "createdTime": "05:13:24"
+  },
+  {
+    "id": "7bf20e06-6511-4cc2-ad98-29cb7c82c9e3",
+    "customerId": "cus_010",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 215910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 41,
+    "createdTime": "10:31:47"
+  },
+  {
+    "id": "614e13ca-db7a-4a08-b8c2-8a936656272e",
+    "customerId": "cus_008",
+    "productId": "prod_008",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 806550,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 849000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -42450,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 41,
+    "createdTime": "09:42:35"
+  },
+  {
+    "id": "5545e1e6-218c-4993-be2f-342a133e063c",
+    "customerId": "cus_018",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": "MIN100USD",
+    "quoteId": null,
+    "totalMinor": 101915,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "MIN100USD",
+        "label": "Coupon MIN100USD (10 %)",
+        "amountMinor": -11990,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 41,
+    "createdTime": "01:28:33"
+  },
+  {
+    "id": "501a20c3-4be3-4c18-9a46-6b1ceccd5619",
+    "customerId": "cus_049",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 69900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 43,
+    "createdTime": "17:38:17"
+  },
+  {
+    "id": "33399b04-9b11-4ad8-9ddd-50c2a48e0fc5",
+    "customerId": "cus_007",
+    "productId": "prod_001",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 4900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 4900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 44,
+    "createdTime": "13:19:18"
+  },
+  {
+    "id": "e831a4a0-0e99-4523-b081-b9d86c9a0dd2",
+    "customerId": "cus_004",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": "save15",
+    "quoteId": null,
+    "totalMinor": 119000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 44,
+    "createdTime": "11:13:29"
+  },
+  {
+    "id": "3365dea2-e348-4385-a716-83d684523f2d",
+    "customerId": "cus_007",
+    "productId": "prod_001",
+    "currency": "GBP",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 3900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 3900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 44,
+    "createdTime": "05:28:33"
+  },
+  {
+    "id": "c82cfe2e-e2fc-4e1b-a209-825d764c96cc",
+    "customerId": "cus_022",
+    "productId": "prod_006",
+    "currency": "EUR",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 2799,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2799,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 45,
+    "createdTime": "14:34:52"
+  },
+  {
+    "id": "e9987944-bad8-4c7f-a82f-7a7aa0ecec38",
+    "customerId": "cus_013",
+    "productId": "prod_008",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 849000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 849000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 45,
+    "createdTime": "10:24:07"
+  },
+  {
+    "id": "49fe892b-f979-4fd1-8673-7fc46bfc8225",
+    "customerId": "cus_023",
+    "productId": "prod_008",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 806550,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 849000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -42450,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 46,
+    "createdTime": "12:41:26"
+  },
+  {
+    "id": "cdc64a77-251b-4e85-b45d-677cccf0a24b",
+    "customerId": "cus_035",
+    "productId": "prod_008",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 35000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 35000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 46,
+    "createdTime": "02:16:41"
+  },
+  {
+    "id": "2bf367ee-714f-4760-ac3d-4b2e85281a5c",
+    "customerId": "cus_014",
+    "productId": "prod_003",
+    "currency": "CZK",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 431100,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 479000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -25215,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -47900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 47,
+    "createdTime": "10:18:06"
+  },
+  {
+    "id": "9f277fab-c0f1-4213-bba0-91b61a780a47",
+    "customerId": "cus_002",
+    "productId": "prod_008",
+    "currency": "USD",
+    "couponCode": "SPRING2031",
+    "quoteId": null,
+    "totalMinor": 35000,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 35000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 47,
+    "createdTime": "04:45:09"
+  },
+  {
+    "id": "bb91d9e9-833e-4657-a1fb-c46ec628ad22",
+    "customerId": "cus_041",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 205114,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -10796,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 47,
+    "createdTime": "03:44:15"
+  },
+  {
+    "id": "e05276a3-5a2a-4cc5-8c37-db8822291376",
+    "customerId": "cus_017",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 17870,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -941,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 48,
+    "createdTime": "14:39:37"
+  },
+  {
+    "id": "bfaeed17-68fe-420a-8b40-e19c0356eb46",
+    "customerId": "cus_029",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": "PROFLAT15",
+    "quoteId": null,
+    "totalMinor": 147375,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -7757,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 48,
+    "createdTime": "12:41:36"
+  },
+  {
+    "id": "eeb1108d-4f1c-4525-8ffe-1ef2060d1e34",
+    "customerId": "cus_010",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": "PROFLAT15",
+    "quoteId": null,
+    "totalMinor": 18400,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PROFLAT15",
+        "label": "Coupon PROFLAT15 (15.00 USD)",
+        "amountMinor": -1500,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 49,
+    "createdTime": "21:33:13"
+  },
+  {
+    "id": "0112cca5-c89b-448b-b725-203806866821",
+    "customerId": "cus_015",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 17499,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 49,
+    "createdTime": "16:00:22"
+  },
+  {
+    "id": "235c8e92-10e1-4d23-b451-9a691def387c",
+    "customerId": "cus_011",
+    "productId": "prod_008",
+    "currency": "USD",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 32822,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 35000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -2178,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 49,
+    "createdTime": "14:30:53"
+  },
+  {
+    "id": "3f490e73-476f-4423-aba5-dce415d442bd",
+    "customerId": "cus_001",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 155132,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 50,
+    "createdTime": "10:50:05"
+  },
+  {
+    "id": "76315de3-feee-4bb1-9b08-79380ee05e5d",
+    "customerId": "cus_026",
+    "productId": "prod_003",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 453785,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 479000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -25215,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 51,
+    "createdTime": "14:18:06"
+  },
+  {
+    "id": "c7dfff1a-537e-40a1-ac80-a6fa8ba2e498",
+    "customerId": "cus_004",
+    "productId": "prod_002",
+    "currency": "USD",
+    "couponCode": "MIN100USD",
+    "quoteId": null,
+    "totalMinor": 8910,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 9900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -990,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 53,
+    "createdTime": "22:39:00"
+  },
+  {
+    "id": "00fc979e-fb88-45d5-810b-ace62f547c7b",
+    "customerId": "cus_015",
+    "productId": "prod_002",
+    "currency": "EUR",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 8099,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 8999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 53,
+    "createdTime": "19:56:27"
+  },
+  {
+    "id": "c2a204a7-9922-4b26-86c4-5b0c33f28d36",
+    "customerId": "cus_029",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": "SUMMER2025",
+    "quoteId": null,
+    "totalMinor": 26505,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -1395,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 53,
+    "createdTime": "15:43:37"
+  },
+  {
+    "id": "ce6f2dfa-37cc-43ea-bf29-88cba4e17204",
+    "customerId": "cus_041",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": "BIG50USD",
+    "quoteId": null,
+    "totalMinor": 205114,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -10796,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 53,
+    "createdTime": "12:49:08"
+  },
+  {
+    "id": "6065e318-5662-4098-ae08-8ca21841d057",
+    "customerId": "cus_013",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": null,
+    "quoteId": null,
+    "totalMinor": 2549150,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 53,
+    "createdTime": "09:07:32"
+  },
+  {
+    "id": "edd41baa-2e87-4c82-93cb-beb71a6bfddd",
+    "customerId": "cus_012",
+    "productId": "prod_001",
+    "currency": "CZK",
+    "couponCode": "FLAT20EUR",
+    "quoteId": null,
+    "totalMinor": 65142,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "FLAT20EUR",
+        "label": "Coupon FLAT20EUR (20.00 EUR)",
+        "amountMinor": -50429,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -3429,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 55,
+    "createdTime": "12:46:41"
+  },
+  {
+    "id": "5ec1fd18-cc0d-43a9-a20d-092f9a63414a",
+    "customerId": "cus_021",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": "LOYAL7",
+    "quoteId": null,
+    "totalMinor": 101915,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "LOYAL7",
+        "label": "Coupon LOYAL7 (7 %)",
+        "amountMinor": -8393,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 55,
+    "createdTime": "01:47:36"
+  },
+  {
+    "id": "b67000bd-7fe6-4810-8b98-7dcbc5610323",
+    "customerId": "cus_023",
+    "productId": "prod_003",
+    "currency": "EUR",
+    "couponCode": "BIG50USD",
+    "quoteId": null,
+    "totalMinor": 13212,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 18499,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1000,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "BIG50USD",
+        "label": "Coupon BIG50USD (50.00 USD)",
+        "amountMinor": -4592,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -695,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 56,
+    "createdTime": "19:44:09"
+  },
+  {
+    "id": "97610a4e-60ac-4681-a62d-60c5cdad5f6b",
+    "customerId": "cus_005",
+    "productId": "prod_005",
+    "currency": "EUR",
+    "couponCode": "LOYAL7",
+    "quoteId": null,
+    "totalMinor": 101915,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 119900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -17985,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "LOYAL7",
+        "label": "Coupon LOYAL7 (7 %)",
+        "amountMinor": -8393,
+        "applied": false
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 56,
+    "createdTime": "13:26:44"
+  },
+  {
+    "id": "ef1ad3f6-0a55-4ba1-bcf9-2d7d979ecb38",
+    "customerId": "cus_008",
+    "productId": "prod_003",
+    "currency": "CZK",
+    "couponCode": "PRO6",
+    "quoteId": null,
+    "totalMinor": 427747,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 479000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -25215,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PRO6",
+        "label": "Coupon PRO6 (6 %)",
+        "amountMinor": -28740,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -22513,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 56,
+    "createdTime": "13:15:08"
+  },
+  {
+    "id": "05f543aa-11ca-4125-a22e-bc84d87f4594",
+    "customerId": "cus_019",
+    "productId": "prod_006",
+    "currency": "USD",
+    "couponCode": "LOYAL7",
+    "quoteId": null,
+    "totalMinor": 2789,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "LOYAL7",
+        "label": "Coupon LOYAL7 (7 %)",
+        "amountMinor": -210,
+        "applied": true
+      }
+    ],
+    "status": "cancelled",
+    "createdDaysAgo": 57,
+    "createdTime": "11:28:02"
+  },
+  {
+    "id": "dcc1f04c-c6fa-489e-8859-7c18ba5ca19e",
+    "customerId": "cus_010",
+    "productId": "prod_008",
+    "currency": "EUR",
+    "couponCode": "WELCOME10",
+    "quoteId": null,
+    "totalMinor": 29250,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 32500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "WELCOME10",
+        "label": "Coupon WELCOME10 (10 %)",
+        "amountMinor": -3250,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 57,
+    "createdTime": "06:56:33"
+  },
+  {
+    "id": "bab91cfc-04ab-4902-bab1-d4ea8798ecb6",
+    "customerId": "cus_011",
+    "productId": "prod_003",
+    "currency": "USD",
+    "couponCode": "PRO6",
+    "quoteId": null,
+    "totalMinor": 18706,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 19900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10.00 EUR",
+        "amountMinor": -1089,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PRO6",
+        "label": "Coupon PRO6 (6 %)",
+        "amountMinor": -1194,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 58,
+    "createdTime": "20:00:20"
+  },
+  {
+    "id": "20857a9e-cfb7-4ded-952a-7c912884b92d",
+    "customerId": "cus_009",
+    "productId": "prod_002",
+    "currency": "CZK",
+    "couponCode": "PLUS11",
+    "quoteId": null,
+    "totalMinor": 213511,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 239900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -23990,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "PLUS11",
+        "label": "Coupon PLUS11 (11 %)",
+        "amountMinor": -26389,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 58,
+    "createdTime": "13:01:00"
+  },
+  {
+    "id": "12611eaa-df5b-40ea-9d40-f7af4b3df8c4",
+    "customerId": "cus_012",
+    "productId": "prod_002",
+    "currency": "USD",
+    "couponCode": "SAVE15",
+    "quoteId": null,
+    "totalMinor": 7994,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 9900,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 10 %",
+        "amountMinor": -990,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "SAVE15",
+        "label": "Coupon SAVE15 (15 %)",
+        "amountMinor": -1485,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -421,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 58,
+    "createdTime": "12:56:35"
+  },
+  {
+    "id": "f7e250c4-aabf-41fe-9996-8d2af4a29bdb",
+    "customerId": "cus_020",
+    "productId": "prod_008",
+    "currency": "GBP",
+    "couponCode": "save15",
+    "quoteId": null,
+    "totalMinor": 27900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 27900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 58,
+    "createdTime": "10:29:12"
+  },
+  {
+    "id": "97d65ada-66c1-4b3d-827c-a425669a3174",
+    "customerId": "cus_010",
+    "productId": "prod_007",
+    "currency": "CZK",
+    "couponCode": "BLACKFRIDAY25",
+    "quoteId": null,
+    "totalMinor": 155132,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 172500,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 7.50 USD",
+        "amountMinor": -17368,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 58,
+    "createdTime": "02:29:43"
+  },
+  {
+    "id": "1054b48c-ce7e-4843-89f9-c93c491edb79",
+    "customerId": "cus_022",
+    "productId": "prod_006",
+    "currency": "CZK",
+    "couponCode": "MIN500EUR",
+    "quoteId": null,
+    "totalMinor": 69900,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 69900,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 59,
+    "createdTime": "23:19:35"
+  },
+  {
+    "id": "e575971e-9e8a-41bc-b2ed-042df85447a4",
+    "customerId": "cus_041",
+    "productId": "prod_005",
+    "currency": "CZK",
+    "couponCode": "BIG50USD",
+    "quoteId": null,
+    "totalMinor": 2421692,
+    "lines": [
+      {
+        "type": "base",
+        "label": "Base price",
+        "amountMinor": 2999000,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "product_discount",
+        "label": "Product discount 15 %",
+        "amountMinor": -449850,
+        "applied": true
+      },
+      {
+        "type": "discount",
+        "kind": "coupon",
+        "code": "BIG50USD",
+        "label": "Coupon BIG50USD (50.00 USD)",
+        "amountMinor": -115785,
+        "applied": false
+      },
+      {
+        "type": "discount",
+        "kind": "segment",
+        "label": "VIP 5 %",
+        "amountMinor": -127458,
+        "applied": true
+      }
+    ],
+    "status": "placed",
+    "createdDaysAgo": 59,
+    "createdTime": "15:46:28"
+  }
+]

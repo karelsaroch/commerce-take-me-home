@@ -29,7 +29,7 @@ COPY --from=vendor /app/vendor ./vendor
 COPY . .
 RUN composer dump-autoload --optimize --no-interaction \
     && mkdir -p var \
-    && CAPI_API_KEY=build CAPI_WEBHOOK_SECRET=build DATABASE_URL='postgresql://build:build@127.0.0.1:5432/build?serverVersion=17' \
+    && CAPI_API_KEY=build PRICE_SERVICE_API_KEY=build DATABASE_URL='postgresql://build:build@127.0.0.1:5432/build?serverVersion=17' \
        php bin/console cache:warmup \
     && chown -R www-data:www-data var
 

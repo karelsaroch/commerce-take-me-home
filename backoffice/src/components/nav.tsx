@@ -1,5 +1,12 @@
 import Link from 'next/link';
 
+const LINKS = [
+  { href: '/', label: 'Checkout' },
+  { href: '/orders', label: 'Orders' },
+  { href: '/quotes', label: 'Quotes' },
+  { href: '/coupons', label: 'Coupons' }
+];
+
 export function Nav() {
   return (
     <header className='border-b bg-card'>
@@ -11,18 +18,15 @@ export function Nav() {
           Commerce Backoffice
         </Link>
         <nav className='flex gap-4 text-sm text-muted-foreground'>
-          <Link
-            href='/'
-            className='hover:text-foreground'
-          >
-            Dashboard
-          </Link>
-          <Link
-            href='/orders'
-            className='hover:text-foreground'
-          >
-            Orders
-          </Link>
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className='hover:text-foreground'
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

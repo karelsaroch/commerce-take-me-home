@@ -6,9 +6,6 @@ namespace App\Domain\Enum;
 
 enum OrderStatus: string
 {
-    case Pending = 'pending';
-    case Paid = 'paid';
-    case Failed = 'failed';
-    case Refunded = 'refunded';
-    case PartiallyRefunded = 'partially_refunded';
+    case Placed = 'placed';
+    case Cancelled = 'cancelled';
 }

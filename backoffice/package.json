@@ -16,7 +16,7 @@
     "format:fix": "prettier --write .",
     "test": "vitest run",
     "generate": "orval && prettier --write src/api",
-    "mock-bff": "node scripts/mock-bff.mjs"
+    "mock-price-service": "node scripts/mock-price-service.mjs"
   },
   "dependencies": {
     "@tanstack/react-table": "^9",

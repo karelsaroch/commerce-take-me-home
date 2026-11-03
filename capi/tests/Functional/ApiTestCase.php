@@ -14,7 +14,6 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 abstract class ApiTestCase extends WebTestCase
 {
     protected const string API_KEY = 'test-api-key';
-    protected const string WEBHOOK_SECRET = 'test-webhook-secret';
 
     protected KernelBrowser $client;
 
@@ -22,7 +21,7 @@ abstract class ApiTestCase extends WebTestCase
     {
         $this->client = static::createClient();
         $this->client->disableReboot();
-        RecordingHttpClient::$requests = [];
+        RecordingHttpClient::reset();
     }
 
     /**

@@ -1,25 +1,20 @@
-import { OrderStatus } from '@/api/bff/model';
-import { BffError } from '@/components/bff-error';
+import { OrderDrawer } from '@/components/orders/order-drawer';
 import { OrdersFilters } from '@/components/orders/orders-filters';
-import { OrdersPagination } from '@/components/orders/orders-pagination';
 import { OrdersTable } from '@/components/orders/orders-table';
-import { fetchOrders } from '@/lib/api/bff';
+import { Pagination } from '@/components/pagination';
+import { ServiceError } from '@/components/service-error';
+import {
+  ORDER_STATUSES,
+  type OrderStatus,
+  fetchOrder,
+  fetchOrders
+} from '@/lib/api/capi';
+import { type SearchParams, parsePage, single } from '@/lib/search-params';
 
 const PAGE_SIZE = 20;
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-function single(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
 function parseStatus(value: string | undefined): OrderStatus | undefined {
-  return Object.values(OrderStatus).find((status) => status === value);
-}
-
-function parsePage(value: string | undefined): number {
-  const page = Number.parseInt(value ?? '', 10);
-  return Number.isInteger(page) && page > 0 ? page : 1;
+  return ORDER_STATUSES.find((status) => status === value);
 }
 
 export default async function OrdersPage({
@@ -29,33 +24,38 @@ export default async function OrdersPage({
 }) {
   const params = await searchParams;
   const status = parseStatus(single(params.status));
-  const search = single(params.search)?.trim() || undefined;
   const page = parsePage(single(params.page));
-
-  const result = await fetchOrders({ status, search, page, limit: PAGE_SIZE });
-
+  const orderId = single(params.order);
+  const [result, detail] = await Promise.all([
+    fetchOrders({ status, page, limit: PAGE_SIZE }),
+    orderId ? fetchOrder(orderId) : null
+  ]);
   return (
     <div className='space-y-4'>
       <h1 className='text-2xl font-semibold'>Orders</h1>
-      <OrdersFilters
-        status={status}
-        search={search ?? ''}
-      />
+      <OrdersFilters status={status} />
       {result.ok ? (
         <>
           <OrdersTable rows={result.data.items} />
-          <OrdersPagination
+          <Pagination
             page={result.data.page}
             limit={result.data.limit}
             total={result.data.total}
           />
         </>
       ) : (
-        <BffError
+        <ServiceError
           title='Orders unavailable'
           {...result}
         />
       )}
+      {orderId && detail ? (
+        <OrderDrawer
+          key={orderId}
+          orderId={orderId}
+          result={detail}
+        />
+      ) : null}
     </div>
   );
 }

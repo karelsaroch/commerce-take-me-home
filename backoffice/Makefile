@@ -1,6 +1,6 @@
 YARN ?= corepack yarn
 
-.PHONY: install dev lint typecheck test build generate format mock-bff
+.PHONY: install dev lint typecheck test build generate format mock-price-service
 
 install:
 	$(YARN) install --immutable
@@ -27,5 +27,5 @@ generate:
 format:
 	$(YARN) format:fix
 
-mock-bff:
-	node scripts/mock-bff.mjs
+mock-price-service:
+	node scripts/mock-price-service.mjs

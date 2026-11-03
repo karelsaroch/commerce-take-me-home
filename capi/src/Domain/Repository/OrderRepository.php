@@ -26,8 +26,6 @@ final class OrderRepository extends ServiceEntityRepository
     public function findFiltered(?OrderStatus $status, ?string $customerId, int $page, int $limit): Paginator
     {
         $queryBuilder = $this->createQueryBuilder('o')
-            ->addSelect('refund')
-            ->leftJoin('o.refunds', 'refund')
             ->orderBy('o.createdAt', 'DESC')
             ->addOrderBy('o.id', 'ASC')
             ->setFirstResult(($page - 1) * $limit)
@@ -38,10 +36,10 @@ final class OrderRepository extends ServiceEntityRepository
         }
 
         if ($customerId !== null) {
-            $queryBuilder->andWhere('IDENTITY(o.customer) = :customerId')->setParameter('customerId', $customerId);
+            $queryBuilder->andWhere('o.customerId = :customerId')->setParameter('customerId', $customerId);
         }
 
-        return new Paginator($queryBuilder, fetchJoinCollection: true);
+        return new Paginator($queryBuilder, fetchJoinCollection: false);
     }
 
     public function hasAny(): bool

@@ -7,8 +7,10 @@ services:
     ports:
       - '3000:3000'
     environment:
-      BFF_BASE_URL: ${BFF_BASE_URL:-http://bff:8080}
-      NEXT_PUBLIC_BFF_BASE_URL: ${NEXT_PUBLIC_BFF_BASE_URL:-http://localhost:8080}
+      PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}
+      PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY must be set, copy .env.dist to .env}
+      CAPI_BASE_URL: ${CAPI_BASE_URL:-http://capi:8000}
+      CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY must be set, copy .env.dist to .env}
       WATCHPACK_POLLING: 'true'
     volumes:
       - .:/app

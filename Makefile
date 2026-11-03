@@ -3,6 +3,7 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
 CAPI_HEALTH_URL := http://localhost:8000/api/health
+IMS_HEALTH_URL := http://localhost:8100/health
 HEALTH_RETRIES := 90
 
 .DEFAULT_GOAL := help
@@ -15,17 +16,21 @@ help: ## Show this help
 env: ## Create .env from .env.dist if it does not exist
 	@if [ ! -f .env ]; then cp .env.dist .env; printf '\033[92mCreated .env from .env.dist\033[0m\n'; fi
 
-up: env ## Build and start everything, wait for capi, print the URLs
+up: env ## Build and start everything, wait for capi and ims, print the URLs
 	$(COMPOSE) up --build -d
-	@printf 'Waiting for capi'; \
-	for attempt in $$(seq 1 $(HEALTH_RETRIES)); do \
-		if curl -fs -o /dev/null $(CAPI_HEALTH_URL); then printf ' ready\n'; break; fi; \
-		if [ "$$attempt" = "$(HEALTH_RETRIES)" ]; then printf '\n\033[91mcapi did not become healthy, see `make logs`\033[0m\n'; exit 1; fi; \
-		printf '.'; sleep 2; \
+	@for target in "capi $(CAPI_HEALTH_URL)" "ims $(IMS_HEALTH_URL)"; do \
+		name=$${target%% *}; url=$${target#* }; \
+		printf 'Waiting for %s' "$$name"; \
+		for attempt in $$(seq 1 $(HEALTH_RETRIES)); do \
+			if curl -fs -o /dev/null "$$url"; then printf ' ready\n'; break; fi; \
+			if [ "$$attempt" = "$(HEALTH_RETRIES)" ]; then printf '\n\033[91m%s did not become healthy, see `make logs`\033[0m\n' "$$name"; exit 1; fi; \
+			printf '.'; sleep 2; \
+		done; \
 	done
-	@printf '\n  \033[36mcapi API docs\033[0m   http://localhost:8000/api/doc\n'
-	@printf '  \033[36mbackoffice\033[0m      http://localhost:3000\n'
-	@printf '  \033[36mbff (yours)\033[0m     http://localhost:8080\n\n'
+	@printf '\n  \033[36mcapi API docs\033[0m          http://localhost:8000/api/doc\n'
+	@printf '  \033[36mims\033[0m                    http://localhost:8100\n'
+	@printf '  \033[36mbackoffice\033[0m             http://localhost:3000\n'
+	@printf '  \033[36mprice-service (yours)\033[0m  http://localhost:8080\n\n'
 
 down: ## Stop and remove the containers
 	$(COMPOSE) down
@@ -43,6 +48,6 @@ seed: ## Reload the capi seed data
 spec: ## Regenerate docs/capi-openapi.yaml from capi
 	$(MAKE) -C capi spec
 
-test: ## Run the capi tests, and the bff tests when bff/Makefile has a test target
+test: ## Run the capi tests, then the price-service tests if price-service/Makefile has a test target
 	$(MAKE) -C capi test
-	@if [ -f bff/Makefile ]; then $(MAKE) -C bff test; fi
+	@if [ -f price-service/Makefile ]; then $(MAKE) -C price-service test; fi

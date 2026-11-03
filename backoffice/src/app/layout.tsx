@@ -6,7 +6,8 @@ import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
   title: 'Commerce Backoffice',
-  description: 'Orders, payments and refunds served by the BFF'
+  description:
+    'Sample checkout, orders, quote audit and coupons over capi and the price service'
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

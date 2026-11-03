@@ -1,0 +1,15 @@
+services:
+  ims:
+    build:
+      context: .
+    image: takehome-ims:local
+    environment:
+      IMS_API_KEY: ${IMS_API_KEY:?IMS_API_KEY is not set, copy .env.dist to .env}
+    ports:
+      - '8100:8100'
+    networks:
+      - takehome
+
+networks:
+  takehome:
+    name: takehome

@@ -8,8 +8,8 @@ services:
       APP_DEBUG: '0'
       DATABASE_URL: postgresql://capi:capi@capi-db:5432/capi?serverVersion=17&charset=utf8
       CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY is not set, copy .env.dist to .env}
-      CAPI_WEBHOOK_SECRET: ${CAPI_WEBHOOK_SECRET:?CAPI_WEBHOOK_SECRET is not set, copy .env.dist to .env}
-      WEBHOOK_TARGET_URL: ${WEBHOOK_TARGET_URL:-http://bff:8080/webhooks/payment}
+      PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}
+      PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY is not set, copy .env.dist to .env}
     ports:
       - '8000:8000'
     depends_on:

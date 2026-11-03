@@ -12,7 +12,7 @@ use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:seed', description: 'Load the deterministic demo data (60 customers, 200 orders)')]
+#[AsCommand(name: 'app:seed', description: 'Load the deterministic demo data (8 products, 6 product discounts, 25 coupons, 150 orders)')]
 final readonly class SeedCommand
 {
     public function __construct(
@@ -30,7 +30,7 @@ final readonly class SeedCommand
         bool $purge = false,
     ): int {
         if ($purge) {
-            $this->connection->executeStatement('TRUNCATE refunds, payments, orders, customers, idempotency_keys');
+            $this->connection->executeStatement('TRUNCATE orders, coupons, product_discounts, products');
         }
 
         if ($this->orderRepository->hasAny()) {
@@ -46,7 +46,7 @@ final readonly class SeedCommand
         }
 
         $this->seeder->seed();
-        $io->success(sprintf('Seeded with seed %d.', DemoDataSeeder::SEED));
+        $io->success('Seeded the demo data.');
 
         return Command::SUCCESS;
     }

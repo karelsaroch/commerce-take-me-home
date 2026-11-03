@@ -17,8 +17,8 @@
         <server name="SHELL_VERBOSITY" value="-1" />
         <server name="KERNEL_CLASS" value="App\Kernel" force="true" />
         <server name="CAPI_API_KEY" value="test-api-key" force="true" />
-        <server name="CAPI_WEBHOOK_SECRET" value="test-webhook-secret" force="true" />
-        <server name="WEBHOOK_TARGET_URL" value="http://bff.test/webhooks/payment" force="true" />
+        <server name="PRICE_SERVICE_BASE_URL" value="http://price-service.test" force="true" />
+        <server name="PRICE_SERVICE_API_KEY" value="test-price-service-key" force="true" />
     </php>
 
     <testsuites>

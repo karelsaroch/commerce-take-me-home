@@ -11,7 +11,7 @@ final readonly class OrderListQuery
 {
     public function __construct(
         public ?OrderStatus $status = null,
-        #[Assert\Uuid(strict: false)]
+        #[Assert\Length(min: 1, max: 64)]
         public ?string $customerId = null,
         #[Assert\Positive]
         public int $page = 1,

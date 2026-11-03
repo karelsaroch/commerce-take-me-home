@@ -8,7 +8,7 @@ export default function NotFound() {
         href='/'
         className='text-sm underline'
       >
-        Back to the dashboard
+        Back to the checkout
       </Link>
     </div>
   );

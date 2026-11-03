@@ -2,5 +2,5 @@
 node_modules
 .yarn
 yarn.lock
-scripts/mock-bff.mjs
+scripts/mock-price-service.mjs
 src/api

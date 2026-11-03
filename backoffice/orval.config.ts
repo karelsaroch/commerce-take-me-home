@@ -1,27 +1,27 @@
 import { defineConfig } from 'orval';
 
 export default defineConfig({
-  bff: {
-    input: { target: '../docs/bff-openapi.yaml' },
+  'price-service': {
+    input: { target: '../docs/price-service-openapi.yaml' },
     output: {
       mode: 'tags',
-      target: './src/api/bff/endpoints',
-      schemas: './src/api/bff/model',
+      target: './src/api/price-service/endpoints',
+      schemas: './src/api/price-service/model',
       namingConvention: 'kebab-case',
       client: 'fetch',
       override: {
         mutator: {
-          path: './src/lib/api/bff-fetch.ts',
-          name: 'bffFetch'
+          path: './src/lib/api/price-service-fetch.ts',
+          name: 'priceServiceFetch'
         }
       }
     }
   },
-  'bff-zod': {
-    input: { target: '../docs/bff-openapi.yaml' },
+  'price-service-zod': {
+    input: { target: '../docs/price-service-openapi.yaml' },
     output: {
       mode: 'tags',
-      target: './src/api/bff/endpoints',
+      target: './src/api/price-service/endpoints',
       namingConvention: 'kebab-case',
       client: 'zod',
       fileExtension: '.zod.ts'

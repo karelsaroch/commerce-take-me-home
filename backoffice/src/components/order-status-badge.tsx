@@ -1,20 +1,14 @@
-import type { OrderStatus } from '@/api/bff/model';
 import { Badge, type BadgeVariant } from '@/components/ui/badge';
+import type { OrderStatus } from '@/lib/api/capi-statuses';
 
 const VARIANT: Record<OrderStatus, BadgeVariant> = {
-  pending: 'secondary',
-  paid: 'success',
-  partially_refunded: 'warning',
-  refunded: 'outline',
-  failed: 'destructive'
+  placed: 'success',
+  cancelled: 'outline'
 };
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
-  pending: 'Pending',
-  paid: 'Paid',
-  partially_refunded: 'Partially refunded',
-  refunded: 'Refunded',
-  failed: 'Failed'
+  placed: 'Placed',
+  cancelled: 'Cancelled'
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

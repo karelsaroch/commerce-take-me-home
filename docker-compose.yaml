@@ -2,6 +2,7 @@ name: takehome
 
 include:
   - capi/compose.yaml
+  - ims/compose.yaml
   - backoffice/compose.yaml
 
 services:
@@ -13,14 +14,21 @@ services:
 
   # Add your service here. Example:
   #
-  # bff:
-  #   build: ./bff
-  #   env_file: .env
+  # price-service:
+  #   build: ./price-service
+  #   environment:
+  #     PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY}
+  #     CAPI_BASE_URL: ${CAPI_BASE_URL}
+  #     CAPI_API_KEY: ${CAPI_API_KEY}
+  #     IMS_BASE_URL: ${IMS_BASE_URL}
+  #     IMS_API_KEY: ${IMS_API_KEY}
   #   ports:
   #     - "8080:8080"
   #   networks: [takehome]
   #   depends_on:
   #     capi:
+  #       condition: service_started
+  #     ims:
   #       condition: service_started
 
 networks:

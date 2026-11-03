@@ -24,7 +24,7 @@ test: ## Run PHPUnit against a separate capi_test database
 		&& vendor/bin/phpunit'
 
 phpstan: ## Static analysis
-	$(EXEC) sh -c 'APP_ENV=dev php bin/console cache:warmup -q && vendor/bin/phpstan analyse --memory-limit=1G'
+	$(EXEC) sh -c 'APP_ENV=dev APP_DEBUG=1 php bin/console cache:warmup -q && vendor/bin/phpstan analyse --memory-limit=1G'
 
 shell: ## Open a shell in the capi container
 	$(COMPOSE) exec capi sh

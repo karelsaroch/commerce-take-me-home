@@ -1,5 +1,5 @@
 parameters:
-    env(WEBHOOK_TARGET_URL): 'http://bff:8080/webhooks/payment'
+    env(PRICE_SERVICE_BASE_URL): 'http://price-service:8080'
 
 services:
     _defaults:

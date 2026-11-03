@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: Identity Management Service (IMS)
+  version: 1.0.0
+  description: |
+    Read-only customer lookup for the take-home. 60 customers, `cus_001` to `cus_060`, the same ids that
+    CAPI orders reference. Customer data never changes while the stack runs.
+
+    Authentication: every route except `/health` requires `Authorization: Bearer <IMS_API_KEY>`.
+servers:
+  - url: http://ims:8100
+    description: Inside the takehome docker network
+  - url: http://localhost:8100
+    description: From the host
+security:
+  - bearerAuth: []
+paths:
+  /customers/{id}:
+    get:
+      summary: Customer detail
+      tags: [Customers]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: cus_001
+      responses:
+        '200':
+          description: The customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Unknown customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /customers:
+    get:
+      summary: Fetch up to 50 customers in one call
+      tags: [Customers]
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          description: Comma-separated customer ids, at most 50 distinct. Unknown ids are left out of the result.
+          schema:
+            type: string
+            example: cus_001,cus_002,cus_017
+      responses:
+        '200':
+          description: The customers found, in the order requested
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          description: Missing ids, or more than 50
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      summary: Liveness check
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+            example: Bearer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Customer:
+      type: object
+      required: [id, email, country, segment, createdAt]
+      properties:
+        id:
+          type: string
+          example: cus_003
+        email:
+          type: string
+          format: email
+          example: klara.wisniewska.03@example.com
+        country:
+          type: string
+          description: ISO 3166-1 alpha-2
+          enum: [CZ, DE, GB, US, FR, PL]
+        segment:
+          type: string
+          enum: [regular, vip]
+        createdAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          example: not_found
+        message:
+          type: string
