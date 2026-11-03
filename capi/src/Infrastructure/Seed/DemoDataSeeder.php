@@ -140,6 +140,19 @@ final readonly class DemoDataSeeder
                 $minOrder,
             ));
         }
+
+        // Relative to the seeding day, so it is valid until the end of today UTC.
+        $today = new DateTimeImmutable('today', new DateTimeZone('UTC'));
+        $this->entityManager->persist(new Coupon(
+            'TODAY10',
+            DiscountKind::Percent,
+            10,
+            null,
+            $today->modify('-30 days'),
+            $today->setTime(23, 59, 59),
+            [],
+            null,
+        ));
     }
 
     /**

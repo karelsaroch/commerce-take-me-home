@@ -33,7 +33,7 @@ export interface Quote {
   customerId: string;
   productId: string;
   currency: Currency;
-  /** Quote time. Validity windows of discounts and coupons are checked against it. */
+  /** RFC 3339 quote time. Validity windows of discounts and coupons are checked against it. */
   createdAt: string;
   /**
      * `base` first, then `product_discount`, `coupon` and `segment` lines in that order,

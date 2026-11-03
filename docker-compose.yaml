@@ -15,6 +15,7 @@ services:
   # price-service:
   #   build: ./price-service
   #   environment:
+  #     TZ: America/New_York
   #     PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY}
   #     CAPI_BASE_URL: ${CAPI_BASE_URL}
   #     CAPI_API_KEY: ${CAPI_API_KEY}

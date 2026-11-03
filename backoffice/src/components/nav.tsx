@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const LINKS = [
-  { href: '/', label: 'Checkout' },
+  { href: '/', label: 'Checkout tester' },
   { href: '/orders', label: 'Orders' },
   { href: '/quotes', label: 'Quotes' },
   { href: '/coupons', label: 'Coupons' }

@@ -264,7 +264,8 @@ components:
         createdAt:
           type: string
           format: date-time
-          description: Quote time. Validity windows of discounts and coupons are checked against it.
+          description: RFC 3339 quote time. Validity windows of discounts and coupons are checked against it.
+          example: '2026-11-03T10:00:00Z'
         lines:
           type: array
           minItems: 1

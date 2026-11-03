@@ -11,8 +11,8 @@ final class CatalogTest extends ApiTestCase
         $this->request('GET', '/api/coupons?page=3&limit=10');
 
         self::assertResponseIsSuccessful();
-        self::assertResponseHeaderSame('X-Total-Count', '25');
-        self::assertCount(5, $this->responseJson());
+        self::assertResponseHeaderSame('X-Total-Count', '26');
+        self::assertCount(6, $this->responseJson());
     }
 
     public function testCouponLimitAboveFiftyIsRejected(): void

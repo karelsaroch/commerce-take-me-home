@@ -3,6 +3,7 @@
 import { CreateQuoteBody } from '@/api/price-service/endpoints/quotes.zod';
 import type { Quote, QuoteRequest } from '@/api/price-service/model';
 import { type Order, cancelOrder, placeOrder } from '@/lib/api/capi';
+import { type Customer, searchCustomers } from '@/lib/api/ims';
 import { postQuote } from '@/lib/api/price-service';
 import type { ApiResult } from '@/lib/api/result';
 import { revalidatePath } from 'next/cache';
@@ -44,6 +45,18 @@ export async function placeOrderAction(
     revalidatePath('/quotes');
   }
   return result;
+}
+
+const CUSTOMER_SEARCH_LIMIT = 20;
+
+export async function searchCustomersAction(
+  search: string
+): Promise<ApiResult<Customer[]>> {
+  const text = z.string().max(64).safeParse(search);
+  if (!text.success) {
+    return invalid(text.error.issues);
+  }
+  return searchCustomers(text.data.trim(), CUSTOMER_SEARCH_LIMIT);
 }
 
 export async function cancelOrderAction(

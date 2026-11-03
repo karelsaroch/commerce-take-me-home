@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Response;
 
 use App\Domain\Entity\Order;
-use DateTimeInterface;
+use DateTimeZone;
 use OpenApi\Attributes as OA;
 
 final readonly class OrderResponse
@@ -53,7 +53,7 @@ final readonly class OrderResponse
             $order->getTotalMinor(),
             $order->getLines(),
             $order->getStatus()->value,
-            $order->getCreatedAt()->format(DateTimeInterface::RFC3339),
+            $order->getCreatedAt()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:sp'),
         );
     }
 }

@@ -6,6 +6,8 @@ import { timingSafeEqual } from 'node:crypto';
 const PORT = Number(process.env.PORT ?? 8100);
 const API_KEY = process.env.IMS_API_KEY ?? '';
 const MAX_IDS = 50;
+const MAX_LIMIT = 50;
+const DEFAULT_LIMIT = 20;
 
 if (API_KEY === '') {
   console.error('ims: IMS_API_KEY is not set');
@@ -32,6 +34,20 @@ function authorized(req) {
   return given.length === expectedAuthorization.length && timingSafeEqual(given, expectedAuthorization);
 }
 
+// Case-insensitive substring match on id and email, in id order. X-Total-Count holds the match count.
+function search(res, params) {
+  const rawLimit = params.get('limit');
+  const limit = rawLimit === null ? DEFAULT_LIMIT : Number(rawLimit);
+  if (!/^\d+$/.test(rawLimit ?? String(DEFAULT_LIMIT)) || limit < 1 || limit > MAX_LIMIT) {
+    return error(res, 422, 'validation_failed', `Query parameter "limit" must be an integer from 1 to ${MAX_LIMIT}.`);
+  }
+  const needle = (params.get('search') ?? '').trim().toLowerCase();
+  const matches = [...customers.values()].filter(
+    (customer) => customer.id.toLowerCase().includes(needle) || customer.email.toLowerCase().includes(needle),
+  );
+  return send(res, 200, matches.slice(0, limit), { 'X-Total-Count': String(matches.length) });
+}
+
 function handle(req, res) {
   const url = new URL(req.url ?? '/', 'http://ims');
 
@@ -45,6 +61,10 @@ function handle(req, res) {
 
   if (!authorized(req)) {
     return error(res, 401, 'unauthorized', 'Missing or invalid bearer token.', { 'WWW-Authenticate': 'Bearer' });
+  }
+
+  if (url.pathname === '/customers' && !url.searchParams.has('ids')) {
+    return search(res, url.searchParams);
   }
 
   if (url.pathname === '/customers') {

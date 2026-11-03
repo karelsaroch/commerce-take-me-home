@@ -43,19 +43,44 @@ paths:
                 $ref: '#/components/schemas/Error'
   /customers:
     get:
-      summary: Fetch up to 50 customers in one call
+      summary: Fetch customers by ids, or search them
+      description: |
+        Two modes. With `ids`, a batch lookup of up to 50 customers; `search` and `limit` are ignored.
+        Without `ids`, a search: case-insensitive substring match of `search` on `id` and `email`, ordered
+        by id, at most `limit` results. An empty or missing `search` matches every customer.
       tags: [Customers]
       parameters:
         - name: ids
           in: query
-          required: true
-          description: Comma-separated customer ids, at most 50 distinct. Unknown ids are left out of the result.
+          required: false
+          description: Comma-separated customer ids, at most 50 distinct. Unknown ids are left out of the result. An empty value is rejected.
           schema:
             type: string
             example: cus_001,cus_002,cus_017
+        - name: search
+          in: query
+          required: false
+          description: Search mode only. Substring of the customer id or email, case-insensitive.
+          schema:
+            type: string
+            example: cus_00
+        - name: limit
+          in: query
+          required: false
+          description: Search mode only. Maximum number of customers returned.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
       responses:
         '200':
-          description: The customers found, in the order requested
+          description: With `ids`, the customers found in the order requested. Otherwise the matching customers in id order.
+          headers:
+            X-Total-Count:
+              description: Search mode only. Number of matching customers before `limit`.
+              schema:
+                type: integer
           content:
             application/json:
               schema:
@@ -65,7 +90,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '422':
-          description: Missing ids, or more than 50
+          description: Empty ids or more than 50, or a limit outside 1 to 50
           content:
             application/json:
               schema:

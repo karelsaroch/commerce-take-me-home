@@ -6,6 +6,7 @@ services:
     environment:
       APP_ENV: prod
       APP_DEBUG: '0'
+      TZ: America/New_York
       DATABASE_URL: postgresql://capi:capi@capi-db:5432/capi?serverVersion=17&charset=utf8
       CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY is not set, run make env}
       PRICE_SERVICE_BASE_URL: ${PRICE_SERVICE_BASE_URL:-http://price-service:8080}

@@ -82,7 +82,7 @@ export const CreateQuoteResponse = zod.object({
   "customerId": zod.string(),
   "productId": zod.string(),
   "currency": zod.enum(['USD', 'EUR', 'CZK', 'GBP']),
-  "createdAt": zod.iso.datetime({"offset":true}).describe('Quote time. Validity windows of discounts and coupons are checked against it.'),
+  "createdAt": zod.iso.datetime({"offset":true}).describe('RFC 3339 quote time. Validity windows of discounts and coupons are checked against it.'),
   "lines": zod.array(zod.object({
   "type": zod.enum(['base', 'discount']).describe('Exactly one `base` line per quote; every other line is a `discount`.'),
   "kind": zod.enum(['product_discount', 'coupon', 'segment']).optional().describe('Source of a `discount` line: the product discount, the coupon, or the 5 % vip segment\ndiscount. Absent on the `base` line. The `segment` line is left out when it would be 0.\n'),
@@ -134,7 +134,7 @@ export const ListQuotesResponse = zod.object({
   "customerId": zod.string(),
   "productId": zod.string(),
   "currency": zod.enum(['USD', 'EUR', 'CZK', 'GBP']),
-  "createdAt": zod.iso.datetime({"offset":true}).describe('Quote time. Validity windows of discounts and coupons are checked against it.'),
+  "createdAt": zod.iso.datetime({"offset":true}).describe('RFC 3339 quote time. Validity windows of discounts and coupons are checked against it.'),
   "lines": zod.array(zod.object({
   "type": zod.enum(['base', 'discount']).describe('Exactly one `base` line per quote; every other line is a `discount`.'),
   "kind": zod.enum(['product_discount', 'coupon', 'segment']).optional().describe('Source of a `discount` line: the product discount, the coupon, or the 5 % vip segment\ndiscount. Absent on the `base` line. The `segment` line is left out when it would be 0.\n'),
@@ -178,7 +178,7 @@ export const GetQuoteResponse = zod.object({
   "customerId": zod.string(),
   "productId": zod.string(),
   "currency": zod.enum(['USD', 'EUR', 'CZK', 'GBP']),
-  "createdAt": zod.iso.datetime({"offset":true}).describe('Quote time. Validity windows of discounts and coupons are checked against it.'),
+  "createdAt": zod.iso.datetime({"offset":true}).describe('RFC 3339 quote time. Validity windows of discounts and coupons are checked against it.'),
   "lines": zod.array(zod.object({
   "type": zod.enum(['base', 'discount']).describe('Exactly one `base` line per quote; every other line is a `discount`.'),
   "kind": zod.enum(['product_discount', 'coupon', 'segment']).optional().describe('Source of a `discount` line: the product discount, the coupon, or the 5 % vip segment\ndiscount. Absent on the `base` line. The `segment` line is left out when it would be 0.\n'),

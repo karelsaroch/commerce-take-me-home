@@ -7,12 +7,16 @@ import {
   type QuoteRequest
 } from '@/api/price-service/model';
 import { createQuoteAction, placeOrderAction } from '@/app/actions';
+import { CouponPicker } from '@/components/checkout/coupon-picker';
+import {
+  type CustomerChoice,
+  CustomerPicker
+} from '@/components/checkout/customer-picker';
 import { LineBreakdown } from '@/components/line-breakdown';
 import { OrderStatusBadge } from '@/components/order-status-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -21,7 +25,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import type { Order, Product } from '@/lib/api/capi';
+import type { Coupon, Order, Product } from '@/lib/api/capi';
+import type { Customer } from '@/lib/api/ims';
 import type { ApiResult } from '@/lib/api/result';
 import { formatMoney } from '@/lib/money';
 import { formatDateTime } from '@/lib/utils';
@@ -45,35 +50,73 @@ function describeFailure(failure: Failure): string {
   return `${failure.code}${status}: ${failure.message}`;
 }
 
-type Props = { products: Product[]; discountedProductIds: string[] };
+// What was sent, kept with each result so the result column never reads the live form.
+type Sent = {
+  customer: CustomerChoice;
+  productName: string;
+  currency: Currency;
+  couponCode: string | null;
+};
 
-export function Checkout({ products, discountedProductIds }: Props) {
-  const [customerId, setCustomerId] = useState('cus_001');
+type Props = {
+  products: Product[];
+  discountedProductIds: string[];
+  coupons: Coupon[];
+  customers: ApiResult<Customer[]>;
+};
+
+export function Checkout({
+  products,
+  discountedProductIds,
+  coupons,
+  customers
+}: Props) {
+  const [customer, setCustomer] = useState<CustomerChoice | null>(() => {
+    const first = customers.ok ? customers.data[0] : undefined;
+    return first ? { id: first.id, customer: first } : null;
+  });
   const [productId, setProductId] = useState(products[0]?.id ?? '');
   const [currency, setCurrency] = useState<Currency>(Currency.USD);
   const [couponCode, setCouponCode] = useState('');
-  const [quote, setQuote] = useState<Quote | null>(null);
-  const [order, setOrder] = useState<Order | null>(null);
+  const [quote, setQuote] = useState<{ quote: Quote; sent: Sent } | null>(null);
+  const [order, setOrder] = useState<{ order: Order; sent: Sent } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  function request(): QuoteRequest {
+  function snapshot(): { body: QuoteRequest; sent: Sent } | null {
+    if (!customer) {
+      return null;
+    }
     const code = couponCode.trim();
     return {
-      customerId: customerId.trim(),
-      productId,
-      currency,
-      ...(code ? { couponCode: code } : {})
+      body: {
+        customerId: customer.id,
+        productId,
+        currency,
+        ...(code ? { couponCode: code } : {})
+      },
+      sent: {
+        customer,
+        productName:
+          products.find((product) => product.id === productId)?.name ??
+          productId,
+        currency,
+        couponCode: code || null
+      }
     };
   }
 
   function onGetQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const request = snapshot();
+    if (!request) {
+      return;
+    }
     setError(null);
     startTransition(async () => {
-      const result = await createQuoteAction(request());
+      const result = await createQuoteAction(request.body);
       setOrder(null);
-      setQuote(result.ok ? result.data : null);
+      setQuote(result.ok ? { quote: result.data, sent: request.sent } : null);
       if (!result.ok) {
         setError(describeFailure(result));
       }
@@ -81,18 +124,21 @@ export function Checkout({ products, discountedProductIds }: Props) {
   }
 
   function onPlaceOrder() {
+    const request = snapshot();
+    if (!request) {
+      return;
+    }
     setError(null);
     startTransition(async () => {
-      const result = await placeOrderAction(request());
-      setQuote(null);
-      setOrder(result.ok ? result.data : null);
+      const result = await placeOrderAction(request.body);
+      setOrder(result.ok ? { order: result.data, sent: request.sent } : null);
       if (!result.ok) {
         setError(describeFailure(result));
       }
     });
   }
 
-  const ready = Boolean(productId && customerId.trim());
+  const ready = Boolean(productId && customer);
 
   return (
     <div className='grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'>
@@ -106,13 +152,12 @@ export function Checkout({ products, discountedProductIds }: Props) {
             className='grid gap-4'
           >
             <div className='grid gap-2'>
-              <Label htmlFor='customer-id'>Customer id</Label>
-              <Input
-                id='customer-id'
-                value={customerId}
-                maxLength={64}
-                autoComplete='off'
-                onChange={(event) => setCustomerId(event.target.value)}
+              <Label htmlFor='customer'>Customer</Label>
+              <CustomerPicker
+                id='customer'
+                initial={customers}
+                value={customer}
+                onChange={setCustomer}
               />
             </div>
             <div className='grid gap-2'>
@@ -172,14 +217,14 @@ export function Checkout({ products, discountedProductIds }: Props) {
               </Select>
             </div>
             <div className='grid gap-2'>
-              <Label htmlFor='coupon-code'>Coupon code, optional</Label>
-              <Input
-                id='coupon-code'
+              <Label htmlFor='coupon'>Coupon, optional</Label>
+              <CouponPicker
+                id='coupon'
+                coupons={coupons}
+                products={products}
+                productId={productId}
                 value={couponCode}
-                maxLength={64}
-                autoComplete='off'
-                placeholder='Code'
-                onChange={(event) => setCouponCode(event.target.value)}
+                onChange={setCouponCode}
               />
             </div>
             <div className='flex flex-wrap gap-2'>
@@ -199,9 +244,8 @@ export function Checkout({ products, discountedProductIds }: Props) {
               </Button>
             </div>
             <p className='text-xs text-muted-foreground'>
-              Get quote asks the price service directly. Place order goes
-              through capi, which asks the price service and records the quote
-              it gets back.
+              Get quote calls the price service. Place order goes through capi,
+              which records the quote.
             </p>
           </form>
         </CardContent>
@@ -215,9 +259,18 @@ export function Checkout({ products, discountedProductIds }: Props) {
             {error}
           </p>
         ) : null}
-        {order ? <PlacedOrder order={order} /> : null}
+        {order ? (
+          <PlacedOrder
+            order={order.order}
+            sent={order.sent}
+          />
+        ) : null}
         {quote ? (
-          <QuoteResult quote={quote} />
+          <QuoteResult
+            quote={quote.quote}
+            sent={quote.sent}
+            stale={order !== null}
+          />
         ) : order ? null : (
           <p className='text-sm text-muted-foreground'>
             Get a quote to see the price breakdown, or place an order.
@@ -228,15 +281,51 @@ export function Checkout({ products, discountedProductIds }: Props) {
   );
 }
 
-function QuoteResult({ quote }: { quote: Quote }) {
+function RequestSummary({ sent }: { sent: Sent }) {
+  const items: [string, string][] = [
+    ['Customer', sent.customer.customer?.email ?? sent.customer.id],
+    ['Product', sent.productName],
+    ['Currency', sent.currency],
+    ['Coupon', sent.couponCode ?? 'none']
+  ];
+  return (
+    <dl className='grid grid-cols-2 gap-x-4 gap-y-1 rounded-md bg-muted/50 px-3 py-2 text-xs sm:grid-cols-4'>
+      {items.map(([term, detail]) => (
+        <div
+          key={term}
+          className='min-w-0'
+        >
+          <dt className='text-muted-foreground'>{term}</dt>
+          <dd
+            className='truncate font-medium'
+            title={detail}
+          >
+            {detail}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function QuoteResult({
+  quote,
+  sent,
+  stale
+}: {
+  quote: Quote;
+  sent: Sent;
+  stale: boolean;
+}) {
   const rejection = quote.couponRejection;
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Quote</CardTitle>
+      <CardHeader className='gap-2'>
+        <CardTitle>{stale ? 'Last quote' : 'Quote'}</CardTitle>
         <p className='font-mono text-xs text-muted-foreground'>
           {quote.id}, {formatDateTime(quote.createdAt)}
         </p>
+        <RequestSummary sent={sent} />
       </CardHeader>
       <CardContent className='space-y-4'>
         <LineBreakdown
@@ -260,11 +349,15 @@ function QuoteResult({ quote }: { quote: Quote }) {
   );
 }
 
-function PlacedOrder({ order }: { order: Order }) {
+function PlacedOrder({ order, sent }: { order: Order; sent: Sent }) {
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className='gap-2'>
         <CardTitle>Order placed</CardTitle>
+        <p className='font-mono text-xs text-muted-foreground'>
+          {formatDateTime(order.createdAt)}
+        </p>
+        <RequestSummary sent={sent} />
       </CardHeader>
       <CardContent className='flex flex-wrap items-center gap-3 text-sm'>
         <Link

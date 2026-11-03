@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Response;
 
 use App\Domain\Entity\ProductDiscount;
-use DateTimeInterface;
+use DateTimeZone;
 use OpenApi\Attributes as OA;
 
 final readonly class ProductDiscountResponse
@@ -36,8 +36,8 @@ final readonly class ProductDiscountResponse
             $discount->getKind()->value,
             $discount->getValue(),
             $discount->getCurrency()?->value,
-            $discount->getValidFrom()->format(DateTimeInterface::RFC3339),
-            $discount->getValidTo()->format(DateTimeInterface::RFC3339),
+            $discount->getValidFrom()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:sp'),
+            $discount->getValidTo()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:sp'),
         );
     }
 }

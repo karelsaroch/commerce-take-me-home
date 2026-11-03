@@ -22,6 +22,7 @@
     "@tanstack/react-table": "^9",
     "class-variance-authority": "^0.7",
     "clsx": "^2",
+    "cmdk": "^1",
     "lucide-react": "^1",
     "next": "^16",
     "radix-ui": "^1",

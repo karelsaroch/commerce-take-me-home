@@ -2,7 +2,7 @@ FROM composer:2 AS composer
 
 FROM php:8.4-fpm-alpine AS base
 
-RUN apk add --no-cache nginx postgresql-libs su-exec \
+RUN apk add --no-cache nginx postgresql-libs su-exec tzdata \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
     && docker-php-ext-install -j"$(nproc)" pdo_pgsql opcache \
     && apk del .build-deps \

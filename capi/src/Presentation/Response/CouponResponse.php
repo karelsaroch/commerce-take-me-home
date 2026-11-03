@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Response;
 
 use App\Domain\Entity\Coupon;
-use DateTimeInterface;
+use DateTimeZone;
 use OpenApi\Attributes as OA;
 
 final readonly class CouponResponse
@@ -40,8 +40,8 @@ final readonly class CouponResponse
             $coupon->getKind()->value,
             $coupon->getValue(),
             $coupon->getCurrency()?->value,
-            $coupon->getValidFrom()->format(DateTimeInterface::RFC3339),
-            $coupon->getValidTo()->format(DateTimeInterface::RFC3339),
+            $coupon->getValidFrom()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:sp'),
+            $coupon->getValidTo()->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:sp'),
             $coupon->getProductIds(),
             $coupon->getMinOrderMinor(),
         );

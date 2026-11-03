@@ -12,7 +12,7 @@ use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:seed', description: 'Load the deterministic demo data (8 products, 6 product discounts, 25 coupons, 150 orders)')]
+#[AsCommand(name: 'app:seed', description: 'Load the deterministic demo data (8 products, 6 product discounts, 26 coupons, 150 orders)')]
 final readonly class SeedCommand
 {
     public function __construct(
