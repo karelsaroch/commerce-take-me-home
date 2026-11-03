@@ -13,7 +13,8 @@ service that does.
 
 ## Your job
 
-Build the `price-service`. Use any language and any stack you like.
+Build the `price-service` in PHP, preferably on Symfony. Composer packages are fine, pick what you
+need.
 
 The service must join the Compose network `takehome` as the service `price-service` and listen on
 port 8080. It must implement the API described in `docs/price-service-openapi.yaml`, which is what
@@ -97,8 +98,8 @@ A Redis instance is available in the Compose setup if you want a cache. You are 
 replace it, or ignore it.
 
 If you are unsure which base image to start from, these are examples of images that would work:
-`node:16-alpine`, `python:3.8-slim`, `php:8.1-fpm-alpine` and `nginx:1.21`. Any image that runs
-your stack is fine.
+`php:8.1-fpm-alpine`, `php:8.1-cli-alpine`, `composer:2.5` and `nginx:1.21`. Any image that runs
+your service is fine.
 
 Use whatever tools you normally use, including AI assistants; we care about the result and your
 judgment.
