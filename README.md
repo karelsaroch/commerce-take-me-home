@@ -29,9 +29,8 @@ environment variables, see `capi/compose.yaml` for the pattern.
 A Redis instance is available in the Compose setup if you want a cache. You are free to use it,
 replace it, or ignore it.
 
-If you are unsure which base image to start from, these are examples of images that would work:
-`php:8.1-fpm-alpine`, `php:8.1-cli-alpine`, `composer:2.5` and `nginx:1.21`. Any image that runs
-your service is fine.
+`docs/Dockerfile.example` is a starting point for your service image if you want one; any image
+that runs your service is fine.
 
 Host ports are deliberately uncommon (48000, 48100, 43000) to avoid clashing with anything else you run; change them in the compose files if you need to.
 
