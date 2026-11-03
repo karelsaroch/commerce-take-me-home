@@ -4,7 +4,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader
 
-FROM php:8.1-cli-alpine
+FROM php:8.1.28-cli-alpine
 WORKDIR /app
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
