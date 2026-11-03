@@ -97,6 +97,6 @@
         "symfony/browser-kit": "8.1.*",
         "symfony/css-selector": "8.1.*"
     },
-    "name": "ftmo/commerce-take-home-capi",
+    "name": "ftmo/commerce-take-me-home-capi",
     "description": "Prepared Commerce API (CAPI) for the commerce take-home task"
 }
