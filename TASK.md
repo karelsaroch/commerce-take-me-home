@@ -16,6 +16,9 @@ service that does.
 Build the `price-service` in PHP, preferably on Symfony. Composer packages are fine, pick what you
 need.
 
+Keep the infrastructure small. Storing quotes in memory is fine; nothing has to survive a restart.
+A single container running PHP's built-in server is fine; nginx and php-fpm are not required.
+
 The service must join the Compose network `takehome` as the service `price-service` and listen on
 port 8080. It must implement the API described in `docs/price-service-openapi.yaml`, which is what
 `capi` and the backoffice already call. It gets its data from `capi` as described in
