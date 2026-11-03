@@ -4,8 +4,9 @@ This repository holds a small, working slice of a commerce platform. `capi` is t
 owns the product catalog, product discounts, coupons, exchange rates and orders. `ims` is the
 customer service that knows who each customer is. `backoffice` is the internal web UI with a sample
 checkout, the order list and the list of quotes. When an order is submitted, `capi` asks the price
-service for a quote. That price service is missing, and building it is the task. Read
-[TASK.md](TASK.md) first.
+service for a quote. That price service is missing, and building it is the task. The task itself
+is in the document you received with the invitation; the contract it refers to is
+`docs/price-service-openapi.yaml`.
 
 You need Docker with Compose v2, `make` and `curl`.
 
