@@ -1,0 +1,12 @@
+framework:
+    session: false
+    http_method_override: false
+    handle_all_throwables: true
+    php_errors:
+        log: true
+
+when@test:
+    framework:
+        test: true
+        http_client:
+            mock_response_factory: App\Tests\Support\RecordingHttpClient

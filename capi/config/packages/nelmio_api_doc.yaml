@@ -1,0 +1,57 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Commerce API (CAPI)
+            version: 1.0.0
+            description: |
+                Prepared backend for the commerce take-home. Read-only access to orders, customers and payments,
+                refunds with idempotency, static exchange rates, and signed webhooks.
+
+                Authentication: every `/api/*` route except `/api/health`, `/api/doc*` and `/api/_dev/*` requires
+                `Authorization: Bearer <CAPI_API_KEY>`.
+
+                Money is always an integer `amountMinor` (cents, haléře, pence) plus an ISO 4217 `currency`.
+
+                Webhooks: CAPI POSTs a `PaymentEvent` JSON body to `WEBHOOK_TARGET_URL` for `payment.succeeded`,
+                `payment.failed` and `refund.succeeded`. The `X-Capi-Signature` header carries
+                `sha256=<lowercase hex HMAC-SHA256 of the raw request body, keyed with CAPI_WEBHOOK_SECRET>`.
+                `X-Capi-Event-Id` repeats the event id; the same event can be delivered more than once.
+                A `refund.succeeded` event is sent after every successful refund. `POST /api/_dev/emit-webhook`
+                sends one on demand.
+        servers:
+            - url: http://capi:8000
+              description: Inside the takehome docker network
+            - url: http://localhost:8000
+              description: From the host
+        components:
+            securitySchemes:
+                bearerAuth:
+                    type: http
+                    scheme: bearer
+            schemas:
+                Error:
+                    type: object
+                    required: [error, message]
+                    properties:
+                        error:
+                            type: string
+                            example: refund_exceeds_refundable
+                        message:
+                            type: string
+                        violations:
+                            type: array
+                            items:
+                                type: object
+                                properties:
+                                    field:
+                                        type: string
+                                    message:
+                                        type: string
+        security:
+            - bearerAuth: []
+    areas:
+        default:
+            path_patterns:
+                - ^/api(?!/doc)
+    html_config:
+        assets_mode: cdn

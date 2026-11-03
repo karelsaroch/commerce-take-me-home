@@ -1,0 +1,42 @@
+services:
+  capi:
+    build:
+      context: .
+    image: takehome-capi:local
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      DATABASE_URL: postgresql://capi:capi@capi-db:5432/capi?serverVersion=17&charset=utf8
+      CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY is not set, copy .env.dist to .env}
+      CAPI_WEBHOOK_SECRET: ${CAPI_WEBHOOK_SECRET:?CAPI_WEBHOOK_SECRET is not set, copy .env.dist to .env}
+      WEBHOOK_TARGET_URL: ${WEBHOOK_TARGET_URL:-http://bff:8080/webhooks/payment}
+    ports:
+      - '8000:8000'
+    depends_on:
+      capi-db:
+        condition: service_healthy
+    networks:
+      - takehome
+
+  capi-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: capi
+      POSTGRES_USER: capi
+      POSTGRES_PASSWORD: capi
+    volumes:
+      - capi-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U capi -d capi']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks:
+      - takehome
+
+volumes:
+  capi-db-data:
+
+networks:
+  takehome:
+    name: takehome

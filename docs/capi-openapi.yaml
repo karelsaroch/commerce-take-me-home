@@ -1,0 +1,649 @@
+openapi: 3.0.0
+info:
+  title: 'Commerce API (CAPI)'
+  description: "Prepared backend for the commerce take-home. Read-only access to orders, customers and payments,\nrefunds with idempotency, static exchange rates, and signed webhooks.\n\nAuthentication: every `/api/*` route except `/api/health`, `/api/doc*` and `/api/_dev/*` requires\n`Authorization: Bearer <CAPI_API_KEY>`.\n\nMoney is always an integer `amountMinor` (cents, haléře, pence) plus an ISO 4217 `currency`.\n\nWebhooks: CAPI POSTs a `PaymentEvent` JSON body to `WEBHOOK_TARGET_URL` for `payment.succeeded`,\n`payment.failed` and `refund.succeeded`. The `X-Capi-Signature` header carries\n`sha256=<lowercase hex HMAC-SHA256 of the raw request body, keyed with CAPI_WEBHOOK_SECRET>`.\n`X-Capi-Event-Id` repeats the event id; the same event can be delivered more than once.\nA `refund.succeeded` event is sent after every successful refund. `POST /api/_dev/emit-webhook`\nsends one on demand.\n"
+  version: 1.0.0
+servers:
+  -
+    url: 'http://capi:8000'
+    description: 'Inside the takehome docker network'
+  -
+    url: 'http://localhost:8000'
+    description: 'From the host'
+paths:
+  /api/customers:
+    get:
+      tags:
+        - Customers
+      summary: 'Fetch up to 50 customers in one call'
+      operationId: get_customers_batch
+      parameters:
+        -
+          name: ids
+          in: query
+          description: 'Comma-separated customer ids, at most 50. Unknown ids are left out of the result.'
+          required: true
+          schema:
+            type: string
+            default: ''
+      responses:
+        '200':
+          description: 'Customers found'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CustomerResponse'
+        '422':
+          description: 'Missing ids, more than 50, or not uuids'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  '/api/customers/{id}':
+    get:
+      tags:
+        - Customers
+      summary: 'Customer detail'
+      operationId: get_customers_detail
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[13-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+      responses:
+        '200':
+          description: 'The customer'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '404':
+          description: 'Unknown customer'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/_dev/emit-webhook:
+    post:
+      tags:
+        - 'Dev helpers'
+      summary: 'Send a webhook on demand'
+      description: 'Sends one signed PaymentEvent to WEBHOOK_TARGET_URL right now and reports how the receiver answered. Built from the latest payment with the matching status (payment.*) or the latest refund (refund.succeeded) of the order. No authentication.'
+      operationId: post_dev_emit_webhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmitWebhookRequest'
+      responses:
+        '200':
+          description: 'The event that was sent and the delivery result'
+          content:
+            application/json:
+              schema:
+                properties:
+                  delivered: { type: boolean }
+                  statusCode: { type: integer, nullable: true }
+                  error: { type: string, nullable: true }
+                  event: { $ref: '#/components/schemas/PaymentEvent' }
+                type: object
+        '404':
+          description: 'Unknown order'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'The order has no payment or refund for this event type'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+  /api/exchange-rates:
+    get:
+      tags:
+        - 'Exchange rates'
+      summary: 'Static exchange rates against USD'
+      operationId: get_exchange_rates
+      responses:
+        '200':
+          description: 'Units of each currency per 1 USD, as decimal strings so no precision is lost in transit.'
+          content:
+            application/json:
+              schema:
+                properties:
+                  base: { type: string, example: USD }
+                  rates: { type: object, example: { EUR: '0.918400', CZK: '23.157000', GBP: '0.784200' }, additionalProperties: { type: string } }
+                type: object
+  /api/health:
+    get:
+      tags:
+        - Health
+      summary: 'Liveness and database check'
+      operationId: get_health
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                properties:
+                  status: { type: string, example: ok }
+                type: object
+        '503':
+          description: 'Database unreachable'
+      security: []
+  /api/orders:
+    get:
+      tags:
+        - Orders
+      summary: 'List orders, newest first'
+      operationId: get_orders_list
+      parameters:
+        -
+          name: status
+          in: query
+          required: false
+          schema:
+            oneOf:
+              -
+                $ref: '#/components/schemas/OrderStatus'
+              -
+                type: object
+                nullable: true
+                enum:
+                  - null
+            default: null
+        -
+          name: customerId
+          in: query
+          required: false
+          schema:
+            type: string
+            nullable: true
+            default: null
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 0
+            exclusiveMinimum: true
+        -
+          name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+            maximum: 50
+            minimum: 1
+      responses:
+        '200':
+          description: 'One page of orders. The total number of matching orders is in X-Total-Count.'
+          headers:
+            X-Total-Count:
+              description: 'Total orders matching the filters'
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderResponse'
+        '422':
+          description: 'Invalid filter, e.g. limit above 50'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  '/api/orders/{id}':
+    get:
+      tags:
+        - Orders
+      summary: 'Order detail'
+      operationId: get_orders_detail
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[13-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+      responses:
+        '200':
+          description: 'The order'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '404':
+          description: 'Unknown order'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  '/api/orders/{id}/refund':
+    post:
+      tags:
+        - Orders
+      summary: 'Refund part or all of a paid order'
+      operationId: post_orders_refund
+      parameters:
+        -
+          name: Idempotency-Key
+          in: header
+          description: 'Required. Retrying with the same key and body replays the original response (header Idempotent-Replayed: true) instead of refunding twice. Reusing a key with a different body is rejected.'
+          required: true
+          schema:
+            type: string
+            maxLength: 255
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[13-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundRequest'
+      responses:
+        '201':
+          description: 'Refund created, or replayed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundResponse'
+        '400':
+          description: 'Missing Idempotency-Key'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Unknown order'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Amount exceeds paid minus already refunded'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Invalid body, currency differs from the order currency, or key reused with a different body'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/payments:
+    get:
+      tags:
+        - Payments
+      summary: 'Payment attempts of one or more orders, oldest first'
+      operationId: get_payments_by_order
+      parameters:
+        -
+          name: orderId
+          in: query
+          description: 'An order id, or up to 50 comma-separated order ids.'
+          required: true
+          schema:
+            type: string
+            default: ''
+      responses:
+        '200':
+          description: 'Payment attempts. An order can have several, e.g. two failed then one succeeded.'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PaymentResponse'
+        '422':
+          description: 'Missing orderId, more than 50, or not uuids'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          example: refund_exceeds_refundable
+        message:
+          type: string
+        violations:
+          type: array
+          items:
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            type: object
+      type: object
+    WebhookEventType:
+      type: string
+      enum:
+        - payment.succeeded
+        - payment.failed
+        - refund.succeeded
+    EmitWebhookRequest:
+      required:
+        - type
+        - orderId
+      properties:
+        type:
+          $ref: '#/components/schemas/WebhookEventType'
+        orderId:
+          type: string
+          format: uuid
+        eventId:
+          description: 'Reuse an event id to simulate a redelivery of the same event.'
+          type: string
+          format: uuid
+          nullable: true
+          default: null
+      type: object
+    OrderStatus:
+      type: string
+      enum:
+        - pending
+        - paid
+        - failed
+        - refunded
+        - partially_refunded
+    OrderListQuery:
+      properties:
+        status:
+          oneOf:
+            -
+              $ref: '#/components/schemas/OrderStatus'
+            -
+              type: object
+              nullable: true
+              enum:
+                - null
+          default: null
+        customerId:
+          type: string
+          nullable: true
+          default: null
+        page:
+          type: integer
+          default: 1
+          minimum: 0
+          exclusiveMinimum: true
+        limit:
+          type: integer
+          default: 20
+          maximum: 50
+          minimum: 1
+      type: object
+    RefundRequest:
+      required:
+        - amountMinor
+        - currency
+        - reason
+      properties:
+        amountMinor:
+          description: 'Amount to refund in minor units. At most paid minus already refunded.'
+          type: integer
+          example: 5000
+          minimum: 0
+          exclusiveMinimum: true
+        currency:
+          description: 'ISO 4217 code. Must equal the order currency.'
+          type: string
+          pattern: '[A-Z]{3}'
+          example: EUR
+        reason:
+          type: string
+          example: 'Customer request'
+          maxLength: 255
+      type: object
+    CustomerResponse:
+      required:
+        - id
+        - name
+        - email
+        - country
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        country:
+          description: 'ISO 3166-1 alpha-2'
+          type: string
+          example: CZ
+        createdAt:
+          type: string
+          format: date-time
+      type: object
+    PaymentEventData:
+      required:
+        - orderId
+        - amountMinor
+        - currency
+      properties:
+        orderId:
+          type: string
+        paymentId:
+          type: string
+          nullable: true
+        refundId:
+          type: string
+          nullable: true
+        amountMinor:
+          type: integer
+        currency:
+          type: string
+        failureReason:
+          type: string
+          nullable: true
+      type: object
+    PaymentEvent:
+      required:
+        - id
+        - type
+        - occurredAt
+        - data
+      properties:
+        id:
+          description: 'Event id. Stable across redeliveries of the same event.'
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+            - payment.succeeded
+            - payment.failed
+            - refund.succeeded
+        occurredAt:
+          type: string
+          format: date-time
+        data:
+          $ref: '#/components/schemas/PaymentEventData'
+      type: object
+    RefundResponse:
+      required:
+        - id
+        - orderId
+        - amountMinor
+        - currency
+        - reason
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        orderId:
+          type: string
+          format: uuid
+        amountMinor:
+          type: integer
+        currency:
+          type: string
+          enum:
+            - USD
+            - EUR
+            - CZK
+            - GBP
+        reason:
+          type: string
+        status:
+          type: string
+          enum:
+            - succeeded
+        createdAt:
+          type: string
+          format: date-time
+      type: object
+    OrderResponse:
+      required:
+        - id
+        - customerId
+        - product
+        - amountMinor
+        - currency
+        - status
+        - createdAt
+        - updatedAt
+        - refunds
+      properties:
+        id:
+          type: string
+          format: uuid
+        customerId:
+          type: string
+          format: uuid
+        product:
+          type: string
+          example: 'FTMO Challenge 100k'
+        amountMinor:
+          description: 'Order price in minor units.'
+          type: integer
+        currency:
+          type: string
+          enum:
+            - USD
+            - EUR
+            - CZK
+            - GBP
+        status:
+          type: string
+          enum:
+            - pending
+            - paid
+            - failed
+            - refunded
+            - partially_refunded
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        refunds:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefundResponse'
+      type: object
+    PaymentResponse:
+      required:
+        - id
+        - orderId
+        - attempt
+        - amountMinor
+        - currency
+        - status
+        - provider
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        orderId:
+          type: string
+          format: uuid
+        attempt:
+          description: '1 for the first attempt on the order, 2 for the retry, and so on.'
+          type: integer
+        amountMinor:
+          type: integer
+        currency:
+          type: string
+          enum:
+            - USD
+            - EUR
+            - CZK
+            - GBP
+        status:
+          type: string
+          enum:
+            - pending
+            - succeeded
+            - failed
+        provider:
+          type: string
+          example: card
+        failureReason:
+          type: string
+          example: insufficient_funds
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      type: object
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  -
+    bearerAuth: []
+tags:
+  -
+    name: Customers
+  -
+    name: 'Dev helpers'
+  -
+    name: 'Exchange rates'
+  -
+    name: Orders
+  -
+    name: Payments
+  -
+    name: Health
+    description: Health
+

@@ -1,0 +1,13 @@
+parameters:
+    env(WEBHOOK_TARGET_URL): 'http://bff:8080/webhooks/payment'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Domain/Entity/'
+            - '../src/Kernel.php'
