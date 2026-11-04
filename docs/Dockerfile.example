@@ -1,10 +1,10 @@
 # Starting point for the price-service image. Copy to price-service/Dockerfile and adjust.
-FROM composer:2.5 AS vendor
+FROM composer:2 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader
 
-FROM php:8.1.28-cli-alpine
+FROM php:8.4.25-cli-alpine
 WORKDIR /app
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
