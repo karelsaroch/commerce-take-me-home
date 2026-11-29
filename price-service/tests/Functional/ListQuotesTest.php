@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Psr\Cache\CacheItemPoolInterface;
 
 final class ListQuotesTest extends QuoteTestCase
 {
@@ -83,6 +84,23 @@ final class ListQuotesTest extends QuoteTestCase
         $page = $this->responseJson();
         self::assertSame([$ofOne], self::ids($page));
         self::assertSame(1, $page['total']);
+    }
+
+    public function testAQuoteLostFromTheStoreIsLeftOutInsteadOfFailingTheList(): void
+    {
+        $kept = $this->createAt('cus_001', '2026-11-15T10:00:00Z');
+        $lost = $this->createAt('cus_002', '2026-11-15T11:00:00Z');
+        $pool = static::getContainer()->get('quotes.pool');
+        self::assertInstanceOf(CacheItemPoolInterface::class, $pool);
+        $pool->deleteItem('quote_' . $lost);
+        $this->givenEmails(['cus_001']);
+
+        $this->authorizedRequest('GET', '/quotes');
+
+        self::assertResponseStatusCodeSame(200);
+        $page = $this->responseJson();
+        self::assertSame([$kept], self::ids($page));
+        self::assertSame(2, $page['total'], 'the index still counts it');
     }
 
     public function testPages(): void

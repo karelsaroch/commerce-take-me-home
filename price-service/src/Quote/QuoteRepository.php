@@ -6,8 +6,8 @@ namespace App\Quote;
 
 use DateInterval;
 use DateTimeImmutable;
-use LogicException;
 use Psr\Cache\CacheItemPoolInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * Quote storage on a cache pool: the filesystem at runtime (php -S keeps nothing between requests), memory
@@ -23,8 +23,10 @@ final readonly class QuoteRepository
     private const string INDEX = 'index';
     private const string REQUEST_TTL = 'PT24H';
 
-    public function __construct(private CacheItemPoolInterface $quotesPool)
-    {
+    public function __construct(
+        private CacheItemPoolInterface $quotesPool,
+        private LoggerInterface $logger,
+    ) {
     }
 
     public function save(Quote $quote, ?string $requestId, ?StoredRequest $request): void
@@ -58,7 +60,9 @@ final readonly class QuoteRepository
 
     /**
      * Newest first by createdAt; quotes created in the same instant, the last stored first.
-     * A page past the end is empty.
+     * A page past the end is empty. A quote the index lists but the store has lost (a cleared cache
+     * directory, a half-written commit) is logged and left out, so one lost file cannot break the whole list;
+     * the count still includes it.
      *
      * @return array{list<Quote>, int} the page and the number of quotes matching the filter
      */
@@ -75,8 +79,12 @@ final readonly class QuoteRepository
 
         $quotes = [];
         foreach (array_slice($entries, ($page - 1) * $limit, $limit) as $entry) {
-            $quotes[] = $this->find($entry->quoteId)
-                ?? throw new LogicException(sprintf('The index lists a missing quote %s.', $entry->quoteId));
+            $quote = $this->find($entry->quoteId);
+            if ($quote === null) {
+                $this->logger->error('The quote index lists a missing quote.', ['quoteId' => $entry->quoteId]);
+                continue;
+            }
+            $quotes[] = $quote;
         }
 
         return [$quotes, count($entries)];
