@@ -46,22 +46,12 @@ final readonly class ExchangeRates
             return $amountMinor;
         }
 
-        // amount / rate[from] * rate[to], as one exact fraction: both rates scaled to integers.
-        [$rateFrom, $rateTo] = self::toCommonIntegers($this->rates[$from->value], $this->rates[$to->value]);
+        // amount / rate[from] * rate[to]: multiply first, with every decimal of the rate kept, so only the
+        // division (in Rounding) can leave a remainder.
+        $rateTo = $this->rates[$to->value];
+        $scaled = bcmul((string) $amountMinor, $rateTo, self::decimals($rateTo));
 
-        return Rounding::divide(bcmul((string) $amountMinor, $rateTo), $rateFrom);
-    }
-
-    /**
-     * '0.9184' and '23.157' become '9184' and '231570': the same power of ten removed from both.
-     *
-     * @return array{numeric-string, numeric-string}
-     */
-    private static function toCommonIntegers(string $a, string $b): array
-    {
-        $decimals = max(self::decimals($a), self::decimals($b));
-
-        return [self::scale($a, $decimals), self::scale($b, $decimals)];
+        return Rounding::divide($scaled, $this->rates[$from->value]);
     }
 
     private static function decimals(string $decimal): int
@@ -69,14 +59,5 @@ final readonly class ExchangeRates
         $dot = strpos($decimal, '.');
 
         return $dot === false ? 0 : strlen($decimal) - $dot - 1;
-    }
-
-    /** @return numeric-string */
-    private static function scale(string $decimal, int $decimals): string
-    {
-        [$whole, $fraction] = array_pad(explode('.', $decimal, 2), 2, '');
-        $digits = ltrim($whole . str_pad($fraction, $decimals, '0'), '0');
-
-        return is_numeric($digits) ? $digits : '0';
     }
 }

@@ -5,39 +5,29 @@ declare(strict_types=1);
 namespace App\Pricing;
 
 use InvalidArgumentException;
+use RoundingMode;
 
-/**
- * The one place where money is rounded: half away from zero to a whole minor unit.
- *
- * Works on an exact fraction of integers (bcmath, no floats and no fixed division scale), so a value
- * that is exactly .5 is always recognised as such.
- */
+/** The one place where money is rounded: half away from zero to a whole minor unit, in bcmath, never in floats. */
 final class Rounding
 {
     /**
-     * @param numeric-string $numerator   an integer
-     * @param numeric-string $denominator a positive integer
+     * `$numerator / $denominator` (integers or decimal strings), rounded half away from zero.
+     *
+     * One decimal of the quotient is enough: bcdiv truncates toward zero, and truncating never moves a value
+     * across .5 (2.4999… stays below 2.5, 2.5000…1 stays at or above it), for negative values too.
+     *
+     * @param numeric-string $numerator
+     * @param numeric-string $denominator not zero
      */
     public static function divide(string $numerator, string $denominator): int
     {
-        if (preg_match('/^-?\d+$/', $numerator) !== 1 || preg_match('/^\d+$/', $denominator) !== 1) {
-            throw new InvalidArgumentException('Rounding works on integers only.');
-        }
-        if (bccomp($denominator, '0') <= 0) {
-            throw new InvalidArgumentException('The denominator must be positive.');
-        }
+        $rounded = bcround(bcdiv($numerator, $denominator, 1), 0, RoundingMode::HalfAwayFromZero);
 
-        $quotient = bcdiv($numerator, $denominator, 0); // truncates toward zero
-        $remainder = ltrim(bcmod($numerator, $denominator, 0), '-');
-        if (bccomp(bcmul($remainder, '2'), $denominator) >= 0) {
-            $quotient = bcadd($quotient, str_starts_with($numerator, '-') ? '-1' : '1');
-        }
-
-        if (bccomp($quotient, (string) PHP_INT_MAX) > 0 || bccomp($quotient, (string) PHP_INT_MIN) < 0) {
+        if (bccomp($rounded, (string) PHP_INT_MAX) > 0 || bccomp($rounded, (string) PHP_INT_MIN) < 0) {
             throw new InvalidArgumentException('The amount does not fit into an integer.');
         }
 
-        return (int) $quotient;
+        return (int) $rounded;
     }
 
     /** `$percent` % of `$amountMinor`, rounded. Percent values are whole integers. */

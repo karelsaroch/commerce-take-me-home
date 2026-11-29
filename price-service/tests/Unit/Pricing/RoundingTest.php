@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Pricing;
 
 use App\Pricing\Rounding;
+use DivisionByZeroError;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -25,6 +26,12 @@ final class RoundingTest extends TestCase
         yield 'zero' => ['0', '7', 0];
         yield 'just below half of an odd denominator' => ['1', '3', 0];
         yield 'just above half of an odd denominator' => ['2', '3', 1];
+        yield 'decimal numerator' => ['1102.08', '1', 1102];
+        yield 'decimal exactly half' => ['2.5', '1', 3];
+        yield 'negative decimal exactly half' => ['-2.5', '1', -3];
+        yield 'decimal denominator: 1000 / 0.9184 = 1088.85' => ['1000', '0.9184', 1089];
+        yield 'half far beyond the first decimal: 0.4999999999' => ['4999999999', '10000000000', 0];
+        yield 'just above half far beyond the first decimal' => ['5000000001', '10000000000', 1];
     }
 
     /**
@@ -45,15 +52,15 @@ final class RoundingTest extends TestCase
         self::assertSame(1000, Rounding::percentOf(10000, 10));
     }
 
-    public function testRejectsANonPositiveDenominator(): void
+    public function testRejectsADivisionByZero(): void
     {
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(DivisionByZeroError::class);
         Rounding::divide('10', '0');
     }
 
-    public function testRejectsDecimals(): void
+    public function testRejectsAnAmountThatDoesNotFitAnInteger(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Rounding::divide('1.5', '1');
+        Rounding::divide(PHP_INT_MAX . '0', '1');
     }
 }
