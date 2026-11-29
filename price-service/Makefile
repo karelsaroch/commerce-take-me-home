@@ -18,7 +18,7 @@ cs: image ## Check the PSR-12 coding standard
 cs-fix: image ## Fix what PHP_CodeSniffer can fix automatically, in place
 	$(RUN_ON_SOURCES) vendor/bin/phpcbf || true
 
-phpstan: image ## Static analysis (needs the dev container XML, so it warms the dev cache first)
-	$(RUN) sh -c 'APP_ENV=dev APP_DEBUG=1 php bin/console cache:warmup -q && vendor/bin/phpstan analyse --memory-limit=1G --no-progress'
+phpstan: image ## Static analysis (needs the test container XML, so it warms the test cache first)
+	$(RUN) sh -c 'APP_ENV=test APP_DEBUG=1 php bin/console cache:warmup -q && vendor/bin/phpstan analyse --memory-limit=1G --no-progress'
 
 qa: cs phpstan test ## Coding standard, static analysis and tests

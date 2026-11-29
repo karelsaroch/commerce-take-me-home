@@ -17,6 +17,10 @@
         <server name="SHELL_VERBOSITY" value="-1" />
         <server name="KERNEL_CLASS" value="App\Kernel" force="true" />
         <server name="PRICE_SERVICE_API_KEY" value="test-api-key" force="true" />
+        <server name="CAPI_BASE_URL" value="http://capi.test" force="true" />
+        <server name="CAPI_API_KEY" value="test-capi-key" force="true" />
+        <server name="IMS_BASE_URL" value="http://ims.test" force="true" />
+        <server name="IMS_API_KEY" value="test-ims-key" force="true" />
     </php>
 
     <testsuites>

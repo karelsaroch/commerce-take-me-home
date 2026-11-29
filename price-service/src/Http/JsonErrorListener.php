@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http;
 
+use App\Upstream\UpstreamException;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -38,6 +39,13 @@ final class JsonErrorListener
                 $exception->getMessage(),
                 $exception->headers,
             ));
+
+            return;
+        }
+
+        if ($exception instanceof UpstreamException) {
+            $message = 'A service we depend on failed. Try again.';
+            $event->setResponse(self::response(502, 'UPSTREAM_UNAVAILABLE', $message));
 
             return;
         }

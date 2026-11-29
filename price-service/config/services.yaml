@@ -21,3 +21,19 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
+        # Canned capi and ims answers, see framework.http_client.mock_response_factory.
+        App\Tests\Support\UpstreamMock:
+            public: true
+
+        # Reachable from integration tests that check the scoped HTTP client configuration.
+        App\Upstream\CapiClient:
+            public: true
+        App\Upstream\ImsClient:
+            public: true
