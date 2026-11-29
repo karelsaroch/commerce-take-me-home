@@ -1,0 +1,9 @@
+# Stateless JSON API: no session, no secret. All configuration comes from real environment variables
+# (docker compose passes them); dotenv is disabled in composer.json (extra.runtime.disable_dotenv).
+framework:
+    http_method_override: false
+    handle_all_throwables: true
+
+when@test:
+    framework:
+        test: true
