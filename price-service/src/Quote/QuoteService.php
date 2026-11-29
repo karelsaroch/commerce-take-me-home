@@ -41,8 +41,9 @@ final readonly class QuoteService
      */
     public function create(QuoteRequest $request, ?string $requestId): Quote
     {
-        // One reading of the clock: the same instant decides the discount, the coupon and createdAt.
-        $now = $this->clock->now()->setTimezone(new DateTimeZone('UTC'));
+        // One reading of the clock: the same instant decides the discount, the coupon and createdAt. Cut to
+        // whole seconds, as createdAt is written, so a window checked here is the one a client can check.
+        $now = $this->clock->now()->setTimezone(new DateTimeZone('UTC'))->setMicrosecond(0);
 
         if ($requestId !== null) {
             $previous = $this->quotes->findRequest($requestId, $now);
