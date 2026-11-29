@@ -10,25 +10,28 @@ services:
     image: redis:6.0
     networks: [takehome]
 
-  # Add your service here. Example:
-  #
-  # price-service:
-  #   build: ./price-service
-  #   environment:
-  #     TZ: America/New_York
-  #     PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY}
-  #     CAPI_BASE_URL: ${CAPI_BASE_URL}
-  #     CAPI_API_KEY: ${CAPI_API_KEY}
-  #     IMS_BASE_URL: ${IMS_BASE_URL}
-  #     IMS_API_KEY: ${IMS_API_KEY}
-  #   ports:
-  #     - "48080:8080"
-  #   networks: [takehome]
-  #   depends_on:
-  #     capi:
-  #       condition: service_started
-  #     ims:
-  #       condition: service_started
+  price-service:
+    build:
+      context: ./price-service
+      additional_contexts:
+        docs: ./docs
+    image: takehome-price-service:local
+    environment:
+      # Kept from the provided template on purpose: the service must answer in UTC regardless of TZ.
+      TZ: America/New_York
+      PRICE_SERVICE_API_KEY: ${PRICE_SERVICE_API_KEY:?PRICE_SERVICE_API_KEY is not set, run make env}
+      CAPI_BASE_URL: ${CAPI_BASE_URL:-http://capi:8000}
+      CAPI_API_KEY: ${CAPI_API_KEY:?CAPI_API_KEY is not set, run make env}
+      IMS_BASE_URL: ${IMS_BASE_URL:-http://ims:8100}
+      IMS_API_KEY: ${IMS_API_KEY:?IMS_API_KEY is not set, run make env}
+    ports:
+      - "48080:8080"
+    networks: [takehome]
+    depends_on:
+      capi:
+        condition: service_started
+      ims:
+        condition: service_started
 
 networks:
   takehome:

@@ -5,6 +5,8 @@ The task is in `TASK.pdf`. This repository holds three prepared services:
 - `capi`: backend for the product catalog, product discounts, coupons, exchange rates and orders.
 - `ims`: customer service.
 - `backoffice`: web UI with a sample checkout, the order list and the list of quotes.
+- `price-service`: the service this task asks for. How to run and test it, how it works, its shortcuts
+  and what comes next: [`price-service/README.md`](price-service/README.md).
 
 You need Docker with Compose v2, `make` and `curl`.
 

@@ -1,0 +1,9 @@
+framework:
+    cache:
+        pools:
+            # Quote storage (App\Quote\QuoteRepository). The filesystem, because php -S keeps nothing in
+            # memory between requests; the files live as long as the container. Tests use it too: the array
+            # adapter is reset between requests (kernel.reset), so it would forget every quote.
+            quotes.pool:
+                adapter: cache.adapter.filesystem
+                default_lifetime: 0

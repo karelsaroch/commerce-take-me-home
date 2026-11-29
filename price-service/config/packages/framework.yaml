@@ -1,0 +1,41 @@
+# Stateless JSON API: no session, no secret. All configuration comes from real environment variables
+# (docker compose passes them); dotenv is disabled in composer.json (extra.runtime.disable_dotenv).
+framework:
+    http_method_override: false
+    handle_all_throwables: true
+
+    # Answers we give on purpose are not server faults: log them as warnings, not as errors or critical.
+    # Upstream failures behind a 502 are logged with their details where they happen (the API clients).
+    exceptions:
+        App\Http\ApiException:
+            log_level: warning
+        Symfony\Component\HttpKernel\Exception\HttpException:
+            log_level: warning
+        # Logged with what failed (service, status, path); the client only sees a generic 502.
+        App\Upstream\UpstreamException:
+            log_level: error
+
+    # capi waits 5 s for POST /quotes and php -S serves one request at a time, so the upstream calls of one
+    # quote (at most 4 to capi and 1 to ims, one after another) must stay below that: 0.8 s each, 4 s at worst.
+    # No retries. Keys and URLs live only here, as environment variables. Scoped clients do not inherit
+    # default_options headers, so every option is set on each client (tests/Integration checks the wire).
+    http_client:
+        scoped_clients:
+            capi.client:
+                base_uri: '%env(CAPI_BASE_URL)%'
+                auth_bearer: '%env(CAPI_API_KEY)%'
+                headers: { Accept: application/json }
+                timeout: 0.8
+                max_duration: 0.8
+            ims.client:
+                base_uri: '%env(IMS_BASE_URL)%'
+                auth_bearer: '%env(IMS_API_KEY)%'
+                headers: { Accept: application/json }
+                timeout: 0.8
+                max_duration: 0.8
+
+when@test:
+    framework:
+        test: true
+        http_client:
+            mock_response_factory: App\Tests\Support\UpstreamMock
