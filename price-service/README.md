@@ -135,7 +135,11 @@ coupon's validity window and `createdAt`, which is always UTC. The compose file 
   body and UPPER_SNAKE_CASE codes.
 - **Contract checks are not automated.** Responses were validated against the backoffice's zod schemas
   by hand, not in the test suite.
-- **Labels are English** and built in code (`Base price`, `Product discount 10 %`, `VIP 5 %`).
+- **Labels are English** and built in the pricing code (`Base price`, `Product discount 10 %`, `VIP 5 %`).
+  The contract makes `label` a required, human-readable field for the backoffice, and there is one language
+  and one consumer. If labels had to be localised, the domain would return structured lines and the text
+  would be composed at the edge. Better still, the backoffice would compose it from `kind`, `code` and the
+  amount.
 
 ## What I would do next
 
