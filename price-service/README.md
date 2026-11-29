@@ -35,7 +35,7 @@ make test                      # from the root: capi's tests, then these
 Each target builds the `test` stage of the Dockerfile first, so it needs no local PHP, no composer and no
 running stack. `make -C price-service cs-fix` applies the coding standard's automatic fixes.
 
-The suite has 172 tests:
+The suite has 174 tests:
 
 - **Pricing domain (unit):** rounding at exact .5 and −.5, currency conversions, both discount kinds,
   coupon validation in contract order with inclusive bounds, and the price calculator. The calculator tests
@@ -111,6 +111,10 @@ coupon's validity window and `createdAt`, which is always UTC. The compose file 
 
 - **Storage is a filesystem cache inside the container.** Quotes are lost when the container is
   recreated (`docker compose up --build` does that).
+  - The listing index is one item, read and written whole on every new quote, so each write gets slower
+    as quotes pile up. Fine for an audit list of a demo, not for months of orders.
+  - A quote file that goes missing (`cache:clear` also clears this pool) is logged and left out of the
+    list, while `total` still counts it.
 - **No atomic writes.** The listing index is read, changed and written back, and a request id is checked
   before it is saved. This is correct only because `php -S` serves one request at a time. With
   `PHP_CLI_SERVER_WORKERS` or a second instance:
@@ -124,6 +128,8 @@ coupon's validity window and `createdAt`, which is always UTC. The compose file 
 - **A late answer is still stored.** If capi gives up waiting (5 s) and the quote still completes, it
   stays in the audit list without an order.
 - **Offset paging** can shift by an item while quotes are being created.
+- **`page` has at most 9 digits.** A larger page answers 400, where the contract would answer 200 with empty
+  `items`. It keeps the offset arithmetic far from integer overflow, and no real page gets near it.
 - **No retries, circuit breaker or caching** for capi and ims. Every quote fetches everything again.
 - **Unknown segment.** An ims segment other than `vip` or `regular` answers 502 instead of being priced as
   regular. The same rule applies to currencies: never guess.

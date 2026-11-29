@@ -62,6 +62,19 @@ final class CreateQuoteTest extends QuoteTestCase
         self::assertSame(['code' => 'FIX12USD', 'reason' => 'EXPIRED'], $rejection);
     }
 
+    public function testValidityIsCheckedAgainstCreatedAtAsWritten(): void
+    {
+        // Half a second after the coupon's inclusive end. createdAt says 23:59:59Z, so the coupon applies.
+        $this->clock->modify('2026-12-31 23:59:59.500000');
+
+        $this->postQuote(self::workedExample());
+
+        $quote = $this->responseJson();
+        self::assertSame('2026-12-31T23:59:59Z', $quote['createdAt'] ?? null);
+        self::assertArrayNotHasKey('couponRejection', $quote);
+        self::assertSame(['base', 'product_discount', 'coupon', 'segment'], self::lineKinds($quote));
+    }
+
     public function testUnknownProduct(): void
     {
         $this->postQuote(['productId' => 'prod_404'] + self::workedExample());
