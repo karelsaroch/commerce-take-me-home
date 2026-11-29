@@ -9,6 +9,11 @@ RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
 
 WORKDIR /app
 
+# The contract, served at /openapi.yaml. It lives in the repository's docs/ (outside this build context) and
+# comes in as the named build context "docs" (compose additional_contexts, --build-context in the Makefile),
+# so there is no copy to drift from it.
+COPY --from=docs price-service-openapi.yaml ./openapi.yaml
+
 # Test image: dev dependencies included, runs PHPUnit. Built by `make test`.
 FROM base AS test
 

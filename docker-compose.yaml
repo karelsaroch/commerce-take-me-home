@@ -11,7 +11,10 @@ services:
     networks: [takehome]
 
   price-service:
-    build: ./price-service
+    build:
+      context: ./price-service
+      additional_contexts:
+        docs: ./docs
     image: takehome-price-service:local
     environment:
       # Kept from the provided template on purpose: the service must answer in UTC regardless of TZ.

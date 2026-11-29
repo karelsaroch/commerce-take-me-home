@@ -7,7 +7,7 @@ RUN_ON_SOURCES = docker run --rm -u "$$(id -u):$$(id -g)" \
 .PHONY: image test cs cs-fix phpstan qa
 
 image: ## Build the test image (dev dependencies, current sources); needs no running stack
-	docker build --quiet --target test -t $(TEST_IMAGE) . >/dev/null
+	docker build --quiet --target test --build-context docs=../docs -t $(TEST_IMAGE) . >/dev/null
 
 test: image ## Run PHPUnit
 	$(RUN) vendor/bin/phpunit
