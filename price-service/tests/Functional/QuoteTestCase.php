@@ -77,6 +77,35 @@ abstract class QuoteTestCase extends ApiTestCase
         ]);
     }
 
+    /**
+     * The ims batch lookup for these ids, in the order the page asks for them. ims leaves unknown ids out.
+     *
+     * @param list<string> $ids
+     * @param list<string> $unknown
+     */
+    protected function givenEmails(array $ids, array $unknown = []): void
+    {
+        $known = array_values(array_diff($ids, $unknown));
+        $this->upstream->respond('GET', self::IMS . '/customers?ids=' . rawurlencode(implode(',', $ids)), array_map(
+            static fn (string $id) => [
+                'id' => $id, 'email' => $id . '@example.org', 'country' => 'CZ', 'segment' => 'regular',
+                'createdAt' => '2026-01-17T16:55:50Z',
+            ],
+            $known,
+        ));
+    }
+
+    /** Creates a quote of the worked example for this customer and returns its id. */
+    protected function createQuote(string $customerId = 'cus_001'): string
+    {
+        $this->postQuote(['customerId' => $customerId] + self::workedExample());
+        self::assertResponseStatusCodeSame(201);
+        $id = $this->responseJson()['id'] ?? null;
+        self::assertIsString($id);
+
+        return $id;
+    }
+
     protected function givenNotFound(string $url): void
     {
         $body = ['error' => 'not_found', 'message' => 'Not found.'];

@@ -63,6 +63,33 @@ final readonly class QuoteService
         return $quote;
     }
 
+    /** @throws ApiException 404 */
+    public function get(string $id): Quote
+    {
+        return $this->quotes->find($id) ?? throw ApiException::quoteNotFound();
+    }
+
+    /**
+     * One page of the audit list, each quote with its customer's email: one ims call per page, in batches,
+     * not one per quote. `customerEmail` is null when ims no longer knows the customer.
+     *
+     * @return array{list<array<string, mixed>>, int} the items and the number of quotes matching the filter
+     *
+     * @throws UpstreamException 502
+     */
+    public function list(?string $customerId, int $page, int $limit): array
+    {
+        [$quotes, $total] = $this->quotes->page($customerId, $page, $limit);
+        $emails = $this->ims->emailsByIds(array_map(static fn (Quote $q) => $q->customerId, $quotes));
+
+        $items = array_map(
+            static fn (Quote $q) => $q->toArray() + ['customerEmail' => $emails[$q->customerId] ?? null],
+            $quotes,
+        );
+
+        return [$items, $total];
+    }
+
     private function price(QuoteRequest $request, DateTimeImmutable $now): Quote
     {
         $product = $this->capi->findProduct($request->productId) ?? throw ApiException::unknownProduct();

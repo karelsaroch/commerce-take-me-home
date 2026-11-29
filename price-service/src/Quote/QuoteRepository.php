@@ -6,6 +6,7 @@ namespace App\Quote;
 
 use DateInterval;
 use DateTimeImmutable;
+use LogicException;
 use Psr\Cache\CacheItemPoolInterface;
 
 /**
@@ -30,10 +31,11 @@ final readonly class QuoteRepository
     {
         $this->quotesPool->saveDeferred($this->quotesPool->getItem(self::quoteKey($quote->id))->set($quote));
 
+        // The index holds what listing needs (filter, sort), so a page loads only its own quotes.
         $index = $this->quotesPool->getItem(self::INDEX);
-        $ids = $index->isHit() && is_array($index->get()) ? $index->get() : [];
-        $ids[] = $quote->id;
-        $this->quotesPool->saveDeferred($index->set($ids));
+        $entries = $this->entries();
+        $entries[] = new IndexEntry($quote->id, $quote->customerId, $quote->createdAt);
+        $this->quotesPool->saveDeferred($index->set($entries));
 
         if ($requestId !== null && $request !== null) {
             $item = $this->quotesPool->getItem(self::requestKey($requestId));
@@ -54,6 +56,32 @@ final readonly class QuoteRepository
         return $quote instanceof Quote ? $quote : null;
     }
 
+    /**
+     * Newest first by createdAt; quotes created in the same instant, the last stored first.
+     * A page past the end is empty.
+     *
+     * @return array{list<Quote>, int} the page and the number of quotes matching the filter
+     */
+    public function page(?string $customerId, int $page, int $limit): array
+    {
+        $entries = array_reverse($this->entries());
+        if ($customerId !== null) {
+            $entries = array_values(
+                array_filter($entries, static fn (IndexEntry $e) => $e->customerId === $customerId),
+            );
+        }
+        // usort is stable, so equal instants keep the newest-stored-first order from array_reverse.
+        usort($entries, static fn (IndexEntry $a, IndexEntry $b) => $b->createdAt <=> $a->createdAt);
+
+        $quotes = [];
+        foreach (array_slice($entries, ($page - 1) * $limit, $limit) as $entry) {
+            $quotes[] = $this->find($entry->quoteId)
+                ?? throw new LogicException(sprintf('The index lists a missing quote %s.', $entry->quoteId));
+        }
+
+        return [$quotes, count($entries)];
+    }
+
     /** The first use of this request id, unless it is 24 hours old or more (by our clock, not the cache's). */
     public function findRequest(string $requestId, DateTimeImmutable $now): ?StoredRequest
     {
@@ -63,6 +91,18 @@ final readonly class QuoteRepository
         }
 
         return $request->at->add(new DateInterval(self::REQUEST_TTL)) > $now ? $request : null;
+    }
+
+    /** @return list<IndexEntry> */
+    private function entries(): array
+    {
+        $entries = $this->quotesPool->getItem(self::INDEX)->get();
+
+        if (!is_array($entries)) {
+            return [];
+        }
+
+        return array_values(array_filter($entries, static fn (mixed $e) => $e instanceof IndexEntry));
     }
 
     public static function newId(): string
