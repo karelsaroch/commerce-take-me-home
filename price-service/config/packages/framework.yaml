@@ -4,6 +4,14 @@ framework:
     http_method_override: false
     handle_all_throwables: true
 
+    # Answers we give on purpose are not server faults: log them as warnings, not as errors or critical.
+    # Upstream failures behind a 502 are logged with their details where they happen (the API clients).
+    exceptions:
+        App\Http\ApiException:
+            log_level: warning
+        Symfony\Component\HttpKernel\Exception\HttpException:
+            log_level: warning
+
 when@test:
     framework:
         test: true
