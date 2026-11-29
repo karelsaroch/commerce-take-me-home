@@ -32,6 +32,14 @@ when@test:
         App\Tests\Support\UpstreamMock:
             public: true
 
+        # A clock the tests set, so validity windows and createdAt are deterministic.
+        Symfony\Component\Clock\MockClock:
+            arguments: ['2026-11-15T10:00:00+00:00']
+            public: true
+        Psr\Clock\ClockInterface:
+            alias: Symfony\Component\Clock\MockClock
+            public: true
+
         # Reachable from integration tests that check the scoped HTTP client configuration.
         App\Upstream\CapiClient:
             public: true

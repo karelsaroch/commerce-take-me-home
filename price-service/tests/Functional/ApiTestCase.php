@@ -16,6 +16,8 @@ abstract class ApiTestCase extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
+        // One kernel for the whole test: the quote store, the clock and the upstream mock keep their state.
+        $this->client->disableReboot();
     }
 
     /** @param array<string, string> $headers e.g. ['HTTP_AUTHORIZATION' => 'Bearer x'] */

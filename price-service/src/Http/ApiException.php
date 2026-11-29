@@ -38,4 +38,29 @@ final class ApiException extends RuntimeException implements HttpExceptionInterf
     {
         return new self(401, 'UNAUTHORIZED', 'Missing or invalid bearer token.', ['WWW-Authenticate' => 'Bearer']);
     }
+
+    public static function validationFailed(string $message): self
+    {
+        return new self(400, 'VALIDATION_FAILED', $message);
+    }
+
+    public static function quoteNotFound(): self
+    {
+        return new self(404, 'QUOTE_NOT_FOUND', 'No quote with this id.');
+    }
+
+    public static function requestIdConflict(): self
+    {
+        return new self(409, 'REQUEST_ID_CONFLICT', 'This X-Request-Id was already used with a different body.');
+    }
+
+    public static function unknownProduct(): self
+    {
+        return new self(422, 'UNKNOWN_PRODUCT', 'No product with this productId.');
+    }
+
+    public static function unknownCustomer(): self
+    {
+        return new self(422, 'UNKNOWN_CUSTOMER', 'No customer with this customerId.');
+    }
 }
