@@ -1,0 +1,10 @@
+# Level 10 with strict rules and the Symfony extension (both loaded by
+# phpstan/extension-installer). The container XML comes from a dev cache warmup (make phpstan).
+parameters:
+    level: 10
+    paths:
+        - src
+        - tests
+    tmpDir: var/phpstan
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
