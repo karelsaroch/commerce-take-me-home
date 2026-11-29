@@ -1,0 +1,6 @@
+vendor
+var
+.phpunit.cache
+phpunit.xml
+AGENTS.md
+Makefile
