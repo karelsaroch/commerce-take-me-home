@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Upstream;
 
 use App\Pricing\Currency;
-use App\Pricing\DiscountKind;
+use App\Pricing\FixedDiscount;
+use App\Pricing\PercentDiscount;
 use App\Upstream\CapiClient;
 use App\Upstream\UpstreamException;
 use DateTimeImmutable;
@@ -104,10 +105,8 @@ final class CapiClientTest extends TestCase
 
         self::assertSame('http://capi.test/api/product-discounts?productId=prod_003', $this->sent[0]->getRequestUrl());
         self::assertCount(2, $discounts, 'a discount of another product is ignored');
-        self::assertSame(DiscountKind::Percent, $discounts[0]->discount->kind);
-        self::assertSame(30, $discounts[0]->discount->value);
-        self::assertSame(DiscountKind::Fixed, $discounts[1]->discount->kind);
-        self::assertSame(Currency::EUR, $discounts[1]->discount->currency);
+        self::assertEquals(new PercentDiscount(30), $discounts[0]->discount);
+        self::assertEquals(new FixedDiscount(1000, Currency::EUR), $discounts[1]->discount);
         self::assertEquals(new DateTimeImmutable('2025-12-31T23:59:59Z'), $discounts[1]->validTo);
     }
 
@@ -128,8 +127,7 @@ final class CapiClientTest extends TestCase
 
         self::assertNotNull($coupon);
         self::assertSame('MIN500EUR', $coupon->code);
-        self::assertSame(DiscountKind::Fixed, $coupon->discount->kind);
-        self::assertSame(3000, $coupon->discount->value);
+        self::assertEquals(new FixedDiscount(3000, Currency::EUR), $coupon->discount);
         self::assertSame(['prod_001'], $coupon->productIds);
         self::assertSame(50000, $coupon->minOrderMinor);
         self::assertSame(Currency::EUR, $coupon->minOrderCurrency);

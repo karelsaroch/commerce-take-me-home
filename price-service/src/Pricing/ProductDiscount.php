@@ -9,7 +9,7 @@ use DateTimeImmutable;
 final readonly class ProductDiscount
 {
     public function __construct(
-        public Discount $discount,
+        public DiscountInterface $discount,
         public DateTimeImmutable $validFrom,
         public DateTimeImmutable $validTo,
     ) {

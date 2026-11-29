@@ -6,8 +6,9 @@ namespace App\Tests\Unit\Pricing;
 
 use App\Pricing\Coupon;
 use App\Pricing\Currency;
-use App\Pricing\Discount;
-use App\Pricing\DiscountCalculator;
+use App\Pricing\DiscountInterface;
+use App\Pricing\FixedDiscount;
+use App\Pricing\PercentDiscount;
 use App\Pricing\PriceCalculator;
 use App\Pricing\PricingInput;
 use App\Pricing\PricingResult;
@@ -22,8 +23,8 @@ final class PriceCalculatorTest extends TestCase
     {
         $result = $this->price(
             base: 10000,
-            productDiscount: Discount::percent(10),
-            coupon: self::coupon(Discount::fixed(1200, Currency::USD)),
+            productDiscount: new PercentDiscount(10),
+            coupon: self::coupon(new FixedDiscount(1200, Currency::USD)),
             segment: Segment::Vip,
         );
 
@@ -40,8 +41,8 @@ final class PriceCalculatorTest extends TestCase
     {
         $result = $this->price(
             base: 10000,
-            productDiscount: Discount::percent(10),
-            coupon: self::coupon(Discount::fixed(1000, Currency::USD)),
+            productDiscount: new PercentDiscount(10),
+            coupon: self::coupon(new FixedDiscount(1000, Currency::USD)),
         );
 
         self::assertSame([true, true, false], self::applied($result));
@@ -52,8 +53,8 @@ final class PriceCalculatorTest extends TestCase
     {
         $result = $this->price(
             base: 10000,
-            productDiscount: Discount::percent(20),
-            coupon: self::coupon(Discount::percent(15)),
+            productDiscount: new PercentDiscount(20),
+            coupon: self::coupon(new PercentDiscount(15)),
         );
 
         self::assertSame([true, true, false], self::applied($result));
@@ -63,7 +64,7 @@ final class PriceCalculatorTest extends TestCase
 
     public function testOnlyAProductDiscount(): void
     {
-        $result = $this->price(base: 10000, productDiscount: Discount::percent(10));
+        $result = $this->price(base: 10000, productDiscount: new PercentDiscount(10));
 
         self::assertSame([['base', null], ['discount', 'product_discount']], self::kinds($result));
         self::assertSame(9000, $result->totalMinor);
@@ -71,7 +72,7 @@ final class PriceCalculatorTest extends TestCase
 
     public function testOnlyACoupon(): void
     {
-        $result = $this->price(base: 10000, coupon: self::coupon(Discount::percent(10)));
+        $result = $this->price(base: 10000, coupon: self::coupon(new PercentDiscount(10)));
 
         self::assertSame([['base', null], ['discount', 'coupon']], self::kinds($result));
         self::assertSame([true, true], self::applied($result));
@@ -89,7 +90,7 @@ final class PriceCalculatorTest extends TestCase
     public function testFixedDiscountInAnotherCurrencyIsConvertedAndRounded(): void
     {
         // 1200 USD is 1102.08 EUR.
-        $coupon = self::coupon(Discount::fixed(1200, Currency::USD));
+        $coupon = self::coupon(new FixedDiscount(1200, Currency::USD));
         $result = $this->price(base: 10000, currency: Currency::EUR, coupon: $coupon);
 
         self::assertSame(-1102, $result->lines[1]->amountMinor);
@@ -99,10 +100,18 @@ final class PriceCalculatorTest extends TestCase
 
     public function testDiscountLargerThanTheBaseIsCappedAndTheTotalIsZeroWithoutAVipLine(): void
     {
-        $coupon = self::coupon(Discount::fixed(1200, Currency::USD));
+        $coupon = self::coupon(new FixedDiscount(1200, Currency::USD));
         $result = $this->price(base: 500, coupon: $coupon, segment: Segment::Vip);
 
         self::assertSame([['base', null], ['discount', 'coupon']], self::kinds($result));
+        self::assertSame(-500, $result->lines[1]->amountMinor);
+        self::assertSame(0, $result->totalMinor);
+    }
+
+    public function testPercentAboveHundredIsCappedAtTheBase(): void
+    {
+        $result = $this->price(base: 500, productDiscount: new PercentDiscount(150));
+
         self::assertSame(-500, $result->lines[1]->amountMinor);
         self::assertSame(0, $result->totalMinor);
     }
@@ -125,14 +134,14 @@ final class PriceCalculatorTest extends TestCase
 
     public function testRegularCustomerHasNoSegmentLine(): void
     {
-        $result = $this->price(base: 10000, productDiscount: Discount::percent(10), segment: Segment::Regular);
+        $result = $this->price(base: 10000, productDiscount: new PercentDiscount(10), segment: Segment::Regular);
 
         self::assertSame([['base', null], ['discount', 'product_discount']], self::kinds($result));
     }
 
     public function testFixedProductDiscountLabel(): void
     {
-        $discount = Discount::fixed(5005, Currency::CZK);
+        $discount = new FixedDiscount(5005, Currency::CZK);
         $result = $this->price(base: 100000, currency: Currency::CZK, productDiscount: $discount);
 
         self::assertSame('Product discount 50.05 CZK', $result->lines[1]->label);
@@ -141,16 +150,16 @@ final class PriceCalculatorTest extends TestCase
     private function price(
         int $base,
         Currency $currency = Currency::USD,
-        ?Discount $productDiscount = null,
+        ?DiscountInterface $productDiscount = null,
         ?Coupon $coupon = null,
         Segment $segment = Segment::Regular,
     ): PricingResult {
         $input = new PricingInput($currency, $base, $productDiscount, $coupon, $segment, Fixtures::rates());
 
-        return (new PriceCalculator(new DiscountCalculator()))->price($input);
+        return (new PriceCalculator())->price($input);
     }
 
-    private static function coupon(Discount $discount): Coupon
+    private static function coupon(DiscountInterface $discount): Coupon
     {
         return new Coupon(
             'SAVE',

@@ -6,8 +6,9 @@ namespace App\Upstream;
 
 use App\Pricing\Coupon;
 use App\Pricing\Currency;
-use App\Pricing\Discount;
-use App\Pricing\DiscountKind;
+use App\Pricing\DiscountInterface;
+use App\Pricing\FixedDiscount;
+use App\Pricing\PercentDiscount;
 use App\Pricing\ExchangeRates;
 use App\Pricing\Product;
 use App\Pricing\ProductDiscount;
@@ -130,13 +131,14 @@ final readonly class CapiClient
      *
      * @param array<mixed> $item
      */
-    private static function discount(array $item): Discount
+    private static function discount(array $item): DiscountInterface
     {
         $value = Payload::int($item, 'value');
 
-        return match (DiscountKind::from(Payload::string($item, 'kind'))) {
-            DiscountKind::Percent => Discount::percent($value),
-            DiscountKind::Fixed => Discount::fixed($value, Currency::from(Payload::string($item, 'currency'))),
+        return match (Payload::string($item, 'kind')) {
+            'percent' => new PercentDiscount($value),
+            'fixed' => new FixedDiscount($value, Currency::from(Payload::string($item, 'currency'))),
+            default => throw new InvalidPayload('"kind" is neither percent nor fixed.'),
         };
     }
 }

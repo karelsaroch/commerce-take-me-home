@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Pricing;
 
-use App\Pricing\Discount;
+use App\Pricing\PercentDiscount;
 use App\Pricing\ProductDiscount;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
@@ -43,6 +43,6 @@ final class ProductDiscountTest extends TestCase
 
     private static function discount(string $from, string $to): ProductDiscount
     {
-        return new ProductDiscount(Discount::percent(10), new DateTimeImmutable($from), new DateTimeImmutable($to));
+        return new ProductDiscount(new PercentDiscount(10), new DateTimeImmutable($from), new DateTimeImmutable($to));
     }
 }

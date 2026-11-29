@@ -15,7 +15,7 @@ final readonly class Coupon
      */
     public function __construct(
         public string $code,
-        public Discount $discount,
+        public DiscountInterface $discount,
         public DateTimeImmutable $validFrom,
         public DateTimeImmutable $validTo,
         public array $productIds,

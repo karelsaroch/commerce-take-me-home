@@ -13,21 +13,13 @@ final readonly class PriceCalculator
 {
     private const int VIP_PERCENT = 5;
 
-    public function __construct(private DiscountCalculator $discounts)
-    {
-    }
-
     public function price(PricingInput $in): PricingResult
     {
         $base = $in->basePriceMinor;
 
-        // 1. Both candidates are computed against the base, never one after the other.
-        $productAmount = $in->productDiscount === null
-            ? null
-            : $this->discounts->amount($in->productDiscount, $base, $in->currency, $in->rates);
-        $couponAmount = $in->validCoupon === null
-            ? null
-            : $this->discounts->amount($in->validCoupon->discount, $base, $in->currency, $in->rates);
+        // 1. Both candidates are computed against the base, never one after the other, and capped at it.
+        $productAmount = $in->productDiscount === null ? null : self::amount($in->productDiscount, $in);
+        $couponAmount = $in->validCoupon === null ? null : self::amount($in->validCoupon->discount, $in);
 
         // 2. Only the higher discount applies; on a tie the product discount wins.
         $productWins = $productAmount !== null && ($couponAmount === null || $productAmount >= $couponAmount);
@@ -39,12 +31,12 @@ final readonly class PriceCalculator
         // 4. Lines in contract order; the total (sum of applied lines, floored at 0) is in PricingResult.
         $lines = [QuoteLine::base($base)];
         if ($in->productDiscount !== null && $productAmount !== null) {
-            $label = 'Product discount ' . self::describe($in->productDiscount);
+            $label = 'Product discount ' . $in->productDiscount->describe();
             $lines[] = QuoteLine::discount(QuoteLineKind::ProductDiscount, $label, $productAmount, $productWins);
         }
         if ($in->validCoupon !== null && $couponAmount !== null) {
             $coupon = $in->validCoupon;
-            $label = sprintf('Coupon %s (%s)', $coupon->code, self::describe($coupon->discount));
+            $label = sprintf('Coupon %s (%s)', $coupon->code, $coupon->discount->describe());
             $lines[] = QuoteLine::discount(QuoteLineKind::Coupon, $label, $couponAmount, !$productWins, $coupon->code);
         }
         if ($segmentAmount > 0) {
@@ -55,17 +47,8 @@ final readonly class PriceCalculator
         return new PricingResult($lines);
     }
 
-    /** "10 %" or "12.00 USD"; formatted from the integer, never through a float. */
-    private static function describe(Discount $discount): string
+    private static function amount(DiscountInterface $discount, PricingInput $in): int
     {
-        return match ($discount->kind) {
-            DiscountKind::Percent => sprintf('%d %%', $discount->value),
-            DiscountKind::Fixed => sprintf(
-                '%d.%02d %s',
-                intdiv($discount->value, 100),
-                $discount->value % 100,
-                $discount->fixedCurrency()->value,
-            ),
-        };
+        return min($discount->amountOff($in->basePriceMinor, $in->currency, $in->rates), $in->basePriceMinor);
     }
 }

@@ -8,7 +8,7 @@ use App\Pricing\Coupon;
 use App\Pricing\CouponRejectionReason;
 use App\Pricing\CouponValidator;
 use App\Pricing\Currency;
-use App\Pricing\Discount;
+use App\Pricing\PercentDiscount;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
@@ -109,7 +109,7 @@ final class CouponValidatorTest extends TestCase
     ): Coupon {
         return new Coupon(
             'SAVE10',
-            Discount::percent(10),
+            new PercentDiscount(10),
             new DateTimeImmutable(self::FROM),
             new DateTimeImmutable(self::TO),
             $productIds,
